@@ -115,4 +115,4 @@ Beyond that, write the facts a shopper would ask an assistant for: material, siz
 - [etsy.com/robots.txt](https://www.etsy.com/robots.txt) (checked December 15, 2026)
 - [OpenAI: Power product discovery in ChatGPT (merchants)](https://chatgpt.com/merchants/)
 
-<p>Related: <a href="/marketplaces/get-products-found-in-ai-search/">How to get your products found in AI search</a>, <a href="/marketplaces/ebay-magical-listing-guide/">eBay Magical Listing guide</a>, <a href="/marketplaces/do-ebay-listings-show-up-in-chatgpt/">Do eBay listings show up in ChatGPT?</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>.</p>
+<p>Related: <a href="/marketplaces/get-products-found-in-ai-search/">How to get your products found in AI search</a>, <a href="/marketplaces/ebay-magical-listing-guide/">eBay Magical Listing guide</a>, <a href="/marketplaces/facebook-marketplace-ai-listing-tools-guide/">Facebook Marketplace AI listing tools</a>, <a href="/marketplaces/do-ebay-listings-show-up-in-chatgpt/">Do eBay listings show up in ChatGPT?</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>.</p>
