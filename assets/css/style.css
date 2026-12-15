@@ -282,3 +282,9 @@ details.rate-tables summary { cursor: pointer; font-weight: 700; color: var(--na
 .footer-disclosure { max-width: 50rem; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Embed this calculator box */
+.embed-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.5rem 0 2rem; background: var(--bg-soft); }
+.embed-box h2 { margin-top: 0; font-size: 1.2rem; }
+.embed-code { display: block; width: 100%; font-family: var(--mono); font-size: .85rem; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); resize: vertical; }
+.embed-actions { margin: .6rem 0; }

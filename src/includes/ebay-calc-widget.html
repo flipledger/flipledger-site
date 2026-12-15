@@ -1,0 +1,74 @@
+<div class="calc wide">
+  <form id="ebay-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-price">Item sale price ($)</label>
+        <input type="number" id="ebay-price" min="0" step="0.01" inputmode="decimal" value="100">
+      </div>
+      <div class="field">
+        <label for="ebay-ship-charged">Shipping charged to buyer ($)</label>
+        <input type="number" id="ebay-ship-charged" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-item-cost">Item cost ($)<span class="hint">What you paid for the item</span></label>
+        <input type="number" id="ebay-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="ebay-ship-cost">Shipping label and supplies ($)</label>
+        <input type="number" id="ebay-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <fieldset>
+      <legend>eBay Store</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="ebay-store" value="none" checked> No Store or Starter Store</label>
+        <label><input type="radio" name="ebay-store" value="store"> Basic, Premium, Anchor or Enterprise Store</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="ebay-category">Category</label>
+      <select id="ebay-category"></select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-ad">Promoted listing ad rate (%)<span class="hint">0 if not promoted</span></label>
+        <input type="number" id="ebay-ad" min="0" max="100" step="0.1" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="ebay-tax">Sales tax rate (%)<span class="hint">Charged to the buyer</span></label>
+        <input type="number" id="ebay-tax" min="0" max="20" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="ebay-other-cost">Other costs ($)<span class="hint">Optional, such as packaging you buy separately</span></label>
+      <input type="number" id="ebay-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="ebay-insertion"> Add a $0.35 insertion fee (you've used your free listings this month)</label>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="ebay-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>You receive (item + shipping charged)</td><td id="ebay-out-revenue">$0.00</td></tr>
+        <tr><td>Sales tax collected from buyer</td><td id="ebay-out-tax">$0.00</td></tr>
+        <tr><td>Total amount of the sale (fee base)</td><td id="ebay-out-total">$0.00</td></tr>
+        <tr><td>Final value fee, percentage part</td><td id="ebay-out-fvf-pct">$0.00</td></tr>
+        <tr><td>Per order fee</td><td id="ebay-out-per-order">$0.00</td></tr>
+        <tr><td>Final value fee, total</td><td id="ebay-out-fvf">$0.00</td></tr>
+        <tr id="ebay-row-ad"><td>Promoted listing fee</td><td id="ebay-out-ad">$0.00</td></tr>
+        <tr id="ebay-row-insertion" hidden><td>Insertion fee</td><td id="ebay-out-insertion">$0.00</td></tr>
+        <tr class="total"><td>Total eBay fees</td><td id="ebay-out-fees">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="ebay-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on what you receive: <strong id="ebay-out-margin">n/a</strong>. Share of what you receive that goes to eBay fees: <strong id="ebay-out-take">n/a</strong>.</p>
+  </div>
+</div>

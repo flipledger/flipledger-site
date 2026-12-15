@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ canonical }}">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:.5rem;color:#14213a;background:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h2{margin:0 0 .6rem;font-size:1.05rem;color:#0f2744}
+.calc{display:grid;gap:.75rem}
+@media (min-width:40rem){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}
+.calc-form,.calc-results{border:1px solid #dbe1ea;border-radius:10px;padding:.75rem .85rem}
+.calc-results{background:#f4f6fa}
+.field{margin-bottom:.6rem}
+.field label,fieldset legend{display:block;font-weight:600;margin-bottom:.2rem;font-size:.9rem}
+.field .hint{display:block;font-weight:400;color:#4f5b6e;font-size:.8rem}
+input[type=number],select{width:100%;font:inherit;padding:.4rem .5rem;border:1px solid #b9c3d1;border-radius:6px;background:#fff;color:#14213a}
+.field-row{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset{border:0;padding:0;margin:0 0 .6rem}
+.check{display:flex;gap:.45rem;align-items:flex-start;font-weight:500}
+.check input{margin-top:.3rem}
+.radio-row{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.radio-row label{font-weight:500;display:inline-flex;gap:.3rem;align-items:center}
+.btn{font:inherit;font-weight:700;padding:.4rem .8rem;border-radius:7px;border:1px solid #0f2744;background:#fff;color:#0f2744;cursor:pointer}
+.result-main{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.5rem .75rem;border-radius:7px;background:#0f2744;color:#fff;margin-bottom:.4rem}
+.result-main .label{font-weight:700;color:#dbe5f2}
+.result-main .value{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.value.pos{color:#7fd6a0}.value.neg{color:#ff9d93}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+.results-table{background:#fff;margin:.5rem 0}
+td{border:1px solid #dbe1ea;padding:.35rem .5rem;text-align:left;vertical-align:top}
+.results-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.results-table tr.total td{font-weight:700;border-top:2px solid #b9c3d1}
+.small{font-size:.85rem;margin:.4rem 0 0}
+.noscript{background:#fdf1dc;padding:.5rem .75rem;border-radius:7px}
+.embed-credit{margin:.6rem 0 .2rem;text-align:center;font-size:.85rem}
+.embed-credit a{color:#1a4f8b}
+:focus-visible{outline:3px solid #1a4f8b;outline-offset:2px}
+</style>
+{{{ scripts }}}
+</head>
+<body>
+{{{ content }}}
+</body>
+</html>

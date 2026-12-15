@@ -364,6 +364,8 @@ def build():
         content = content.replace("<p>[[section-articles]]</p>", "[[section-articles]]")
         content = content.replace("[[section-articles]]", section_articles_html(section, articles) if section else "")
         content = content.replace("[[kit-cta]]", (SRC / "includes" / "kit-cta.html").read_text())
+        content = content.replace("[[ebay-calc-widget]]", (SRC / "includes" / "ebay-calc-widget.html").read_text())
+        content = content.replace("[[ebay-embed-box]]", (SRC / "includes" / "ebay-embed-box.html").read_text())
         content = content.replace("[[contact-email]]", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>')
         content = add_heading_ids(content)
         content = mark_affiliate_links(content)

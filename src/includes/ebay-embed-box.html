@@ -1,0 +1,24 @@
+<section class="embed-box wide" id="embed-this-calculator" aria-labelledby="embed-heading">
+<h2 id="embed-heading">Embed this calculator</h2>
+<p>Want this calculator on your own site or blog? Copy the code below and paste it where you want the calculator to appear. It is free to use.</p>
+<label class="small" for="embed-code">Embed code</label>
+<textarea id="embed-code" class="embed-code" rows="5" readonly spellcheck="false">&lt;iframe src="https://flipledger.org/embed/ebay-fee-calculator/" style="width:100%;border:0;" width="100%" height="1250" title="eBay fee and profit calculator by Flip Ledger" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://flipledger.org/calculators/ebay-fee-calculator/"&gt;Fee calculator by Flip Ledger&lt;/a&gt;&lt;/p&gt;</textarea>
+<p class="embed-actions"><button type="button" class="btn secondary embed-copy" data-target="embed-code">Copy code</button> <span class="small embed-status" role="status" aria-live="polite"></span></p>
+<p class="small">Please keep the credit line under the calculator: <a href="https://flipledger.org/calculators/ebay-fee-calculator/">Fee calculator by Flip Ledger</a>.</p>
+</section>
+<script>
+(function () {
+  var btn = document.querySelector(".embed-copy");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var ta = document.getElementById(btn.getAttribute("data-target"));
+    var status = document.querySelector(".embed-status");
+    function done(ok) { if (status) status.textContent = ok ? "Copied." : "Press Ctrl+C or Cmd+C to copy."; }
+    function fallback() { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} done(ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
