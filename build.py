@@ -57,7 +57,7 @@ def ad_slot(kind):
     return f'<div class="ad-slot {kind}" data-label="Ad slot: {kind}" aria-hidden="true"></div>'
 
 AFF_REL = "sponsored nofollow noopener"
-STATIC_FILES = ["CNAME", "robots.txt", "favicon.svg"]
+STATIC_FILES = ["CNAME", "robots.txt", "favicon.svg", "4508a0ad847dbb5f370c840abae26f27.txt"]
 
 
 def parse_front_matter(text):
@@ -363,6 +363,7 @@ def build():
         # Markdown wraps a placeholder on its own line in <p>...</p>; unwrap so block HTML stays valid.
         content = content.replace("<p>[[section-articles]]</p>", "[[section-articles]]")
         content = content.replace("[[section-articles]]", section_articles_html(section, articles) if section else "")
+        content = content.replace("[[kit-cta]]", (SRC / "includes" / "kit-cta.html").read_text())
         content = content.replace("[[contact-email]]", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>')
         content = add_heading_ids(content)
         content = mark_affiliate_links(content)

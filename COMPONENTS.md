@@ -57,3 +57,6 @@ Add `class="top-pick"` to the highlighted row. The header sticks on desktop; the
 Ad slots are empty reserved space. Add `?dev=ads` to any URL to outline and label them.
 The component demo is at /tools-templates/component-demo/ (noindex, excluded from sitemap and hub lists).
 Set `no_ads: true` in front matter to drop ad slots, `no_toc: true` to drop the table of contents.
+
+## Kit call to action
+Paste `[[kit-cta]]` on its own line in a Markdown or HTML source page to insert the Reseller Tax-Season Kit box (src/includes/kit-cta.html). Own-product link uses rel="noopener", not sponsored.
