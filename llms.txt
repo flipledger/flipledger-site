@@ -21,8 +21,10 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 
 ## Guides
 
+- [Do Amazon Listings Show Up in ChatGPT?](https://flipledger.org/marketplaces/do-amazon-listings-show-up-in-chatgpt/): Mostly not directly. Amazon's robots.txt blocks ChatGPT's search crawler. See which AI crawlers Amazon blocks, how Amazon products still appear indirectly, and what sellers can do.
 - [Do eBay Listings Show Up in ChatGPT?](https://flipledger.org/marketplaces/do-ebay-listings-show-up-in-chatgpt/): Yes, eBay listings can appear in ChatGPT. See which AI crawlers eBay's robots.txt allows on listing pages, how ChatGPT picks products, and what sellers can control.
 - [How to Turn Off eBay's AI Listing Tool (Magical Listing and AI Descriptions)](https://flipledger.org/marketplaces/how-to-turn-off-ebay-ai-listing-tool/): Can you turn off eBay's Magical Listing AI tool or the AI description generator? What eBay lets you switch off, the routes sellers report, and what to do instead.
+- [How to Optimize Amazon Listings for Alexa for Shopping (Formerly Rufus)](https://flipledger.org/marketplaces/optimize-amazon-listings-alexa-for-shopping/): Rufus was renamed Alexa for Shopping on May 13, 2026. What Amazon officially says its shopping assistant reads, what sellers and agencies claim, and a practical listing checklist.
 
 ## About
 

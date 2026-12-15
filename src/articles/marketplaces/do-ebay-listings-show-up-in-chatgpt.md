@@ -51,7 +51,7 @@ Yes for search, no for training. We downloaded [eBay's robots.txt](https://www.e
 
 For OAI-SearchBot and ChatGPT-User, eBay blocks utility and parameter paths such as cart, checkout-style and account pages, and some filtered search URLs. Standard listing pages under /itm/ are not blocked. eBay's robots.txt also states that automated checkout by "buy-for-me agents, LLM-driven bots" is prohibited, which is about buying, not about showing listings in answers.
 
-<div class="callout tip"><span class="callout-label">Tip</span><p>For comparison, our earlier check of <a href="https://www.amazon.com/robots.txt">amazon.com/robots.txt</a> on December 14, 2026 found Amazon blocks GPTBot, OAI-SearchBot and ChatGPT-User site-wide. eBay takes the opposite approach for OpenAI's search crawler.</p></div>
+<div class="callout tip"><span class="callout-label">Tip</span><p>For comparison, our earlier check of <a href="https://www.amazon.com/robots.txt">amazon.com/robots.txt</a> on December 14, 2026 found Amazon blocks GPTBot, OAI-SearchBot and ChatGPT-User site-wide. eBay takes the opposite approach for OpenAI's search crawler. Details are in <a href="/marketplaces/do-amazon-listings-show-up-in-chatgpt/">Do Amazon listings show up in ChatGPT?</a>.</p></div>
 
 ## Does eBay have a partnership with OpenAI?
 
@@ -107,6 +107,10 @@ Yes. eBay announced a collaboration with OpenAI's Operator agent in January 2025
 ### Can I submit my eBay listings to ChatGPT?
 
 No. Individual eBay sellers can't send a product feed to OpenAI. OpenAI's merchant page offers feed applications to merchants and says Shopify and Etsy catalogs are already integrated.
+
+### Do Amazon listings show up in ChatGPT?
+
+Mostly not directly. Amazon's robots.txt blocks OAI-SearchBot and ChatGPT-User site-wide as of December 14, 2026. See [Do Amazon listings show up in ChatGPT?](/marketplaces/do-amazon-listings-show-up-in-chatgpt/)
 
 ### Does blocking GPTBot stop eBay listings from appearing in ChatGPT?
 
