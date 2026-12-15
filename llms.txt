@@ -10,6 +10,7 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 - [eBay Fee and Profit Calculator](https://flipledger.org/calculators/ebay-fee-calculator/): Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.
 - [Etsy Fee and Profit Calculator](https://flipledger.org/calculators/etsy-fee-calculator/): Calculate Etsy listing, transaction, payment processing and Offsite Ads fees and your net profit on a sale. For US sellers, with worked examples and sources.
 - [USPS Small-Package Shipping Cost Estimator](https://flipledger.org/calculators/usps-shipping-calculator/): Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.
+- [Whatnot Fee and Profit Calculator](https://flipledger.org/calculators/whatnot-fee-calculator/): Work out Whatnot commission by category and sales tier, the payment processing fee, your payout and net profit on a sale. For US sellers, with worked examples and sources.
 
 ## Sections
 

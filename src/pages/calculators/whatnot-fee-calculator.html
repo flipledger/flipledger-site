@@ -1,0 +1,177 @@
+---
+title: Whatnot Fee and Profit Calculator
+seo_title: "Whatnot Fee and Profit Calculator for US Sellers (2026) | Flip Ledger"
+description: "Work out Whatnot commission by category and sales tier, the payment processing fee, your payout and net profit on a sale. For US sellers, with worked examples and sources."
+updated: 2026-12-15
+crumb: Whatnot Fee Calculator
+app_name: "Whatnot Fee and Profit Calculator"
+faq_schema: true
+scripts: "/assets/js/whatnot-calculator.js"
+---
+<h1>Whatnot Fee and Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time>. <strong>Fees verified December 15, 2026</strong> against Whatnot's fee pages (linked in <a href="#sources">Sources</a>).</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> a US Whatnot seller pays a commission on the item's sale price only, not on shipping or sales tax, plus a payment processing fee of 2.9% of the total order value (item, buyer-paid shipping and taxes) and $0.30 per transaction. The standard commission is 8% in most categories and 4% for Coins &amp; Money. Sellers with $15,000 or more in sales over the previous four weeks unlock lower commission rates. On a $50 sale with free shipping and no sales tax, a standard-tier seller in most categories pays $4.00 commission + $1.75 processing = $5.75, and receives $44.25.</p>
+</div>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples and fee tables below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="whatnot-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="whatnot-price">Item sale price ($)</label>
+        <input type="number" id="whatnot-price" min="0" step="0.01" inputmode="decimal" value="50">
+      </div>
+      <div class="field">
+        <label for="whatnot-ship-charged">Shipping charged to buyer ($)</label>
+        <input type="number" id="whatnot-ship-charged" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="whatnot-item-cost">Item cost ($)<span class="hint">What you paid for the item</span></label>
+        <input type="number" id="whatnot-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="whatnot-ship-cost">Shipping label and supplies ($)</label>
+        <input type="number" id="whatnot-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="whatnot-group">Category group</label>
+      <select id="whatnot-group">
+        <option value="other" selected>Other (Arts &amp; Handmade, Books &amp; Movies, Music, Pets, Food &amp; Drink, and Whatnot)</option>
+        <option value="sports">Sports (Sports Cards, Sports Memorabilia, Entertainment Cards)</option>
+        <option value="tcg">Trading Card Games</option>
+        <option value="fashion">Fashion (Men's and Women's Fashion, Sneakers &amp; Shoes, Bags &amp; Accessories, Jewelry, Watches, Beauty, Baby &amp; Kids)</option>
+        <option value="collectibles">Other Collectibles (Comics, Anime and Manga, Toys &amp; Hobbies, Video Games, Electronics, Rocks &amp; Crystals, Antiques &amp; Vintage Decor, Home &amp; Garden, Outdoors, Sporting Goods, Estate Sales &amp; Storage Units, Wholesale &amp; Deals)</option>
+        <option value="coins">Coins &amp; Money</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="whatnot-tier">Your commission tier<span class="hint">Based on your sales in the previous 4 weeks</span></label>
+        <select id="whatnot-tier">
+          <option value="0" selected>Standard: under $15,000</option>
+          <option value="1">Tier 1: $15,000 to $34,999</option>
+          <option value="2">Tier 2: $35,000 to $49,999</option>
+          <option value="3">Tier 3: $50,000 to $99,999</option>
+          <option value="4">Tier 4: $100,000 to $249,999</option>
+          <option value="5">Tier 5: $250,000 to $499,999</option>
+          <option value="6">Tier 6: $500,000 or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="whatnot-tax">Sales tax rate (%)<span class="hint">Charged to the buyer</span></label>
+        <input type="number" id="whatnot-tax" min="0" max="20" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="whatnot-other-cost">Other costs ($)<span class="hint">Optional</span></label>
+      <input type="number" id="whatnot-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="whatnot-highvalue"> Item is in a category with the high-value promotion (0% commission on the part of the sale over $1,500)</label>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="whatnot-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>You receive (item + shipping charged)</td><td id="whatnot-out-revenue">$0.00</td></tr>
+        <tr><td>Sales tax collected from buyer</td><td id="whatnot-out-tax">$0.00</td></tr>
+        <tr><td>Commission rate</td><td id="whatnot-out-rate">0%</td></tr>
+        <tr><td>Commission</td><td id="whatnot-out-commission">$0.00</td></tr>
+        <tr><td>Payment processing</td><td id="whatnot-out-processing">$0.00</td></tr>
+        <tr class="total"><td>Total Whatnot fees</td><td id="whatnot-out-fees">$0.00</td></tr>
+        <tr><td>Payout before your costs</td><td id="whatnot-out-payout">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="whatnot-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on what you receive: <strong id="whatnot-out-margin">n/a</strong>. Share of what you receive that goes to Whatnot fees: <strong id="whatnot-out-take">n/a</strong>.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the Whatnot fee calculator work?</h2>
+<ol>
+<li>Commission = your commission rate x the item sale price. Whatnot charges commission on the item price only. Shipping and sales tax paid by the buyer are not included.</li>
+<li>The commission rate comes from your category group and your tier. Your tier is set by your total sales across all categories in the previous four-week period, and it is locked for the whole period.</li>
+<li>If the high-value promotion applies and the item sells for more than $1,500, commission is charged only on the first $1,500.</li>
+<li>Payment processing = 2.9% of the total the buyer paid (item price + shipping charged + sales tax) + $0.30.</li>
+<li>Payout = item price + shipping charged − commission − payment processing. Net profit = payout − item cost − shipping label and supplies − other costs. Sales tax is not counted as income.</li>
+</ol>
+<p>This calculator is for US sellers. It does not include giveaway or promotional costs, chargebacks, shipping adjustments, or taxes that Whatnot may charge on its fees in some markets. If you buy shipping labels through Whatnot, enter the label cost under shipping label and supplies.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1</th><th class="num">Example 2</th><th class="num">Example 3</th></tr></thead>
+<tbody>
+<tr><td>Setup</td><td>Toys &amp; Hobbies, standard tier, free shipping</td><td>Sports Cards, Tier 1, buyer pays shipping, 8% sales tax</td><td>Trading Card Games, standard tier, $2,000 sale, high-value promotion</td></tr>
+<tr><td>Item sale price</td><td class="num">$50.00</td><td class="num">$40.00</td><td class="num">$2,000.00</td></tr>
+<tr><td>Shipping charged to buyer</td><td class="num">$0.00</td><td class="num">$5.00</td><td class="num">$0.00</td></tr>
+<tr><td>Sales tax</td><td class="num">$0.00</td><td class="num">$3.60</td><td class="num">$0.00</td></tr>
+<tr><td>Commission</td><td class="num">8% of $50.00 = $4.00</td><td class="num">7.75% of $40.00 = $3.10</td><td class="num">8% of $1,500 = $120.00</td></tr>
+<tr><td>Payment processing</td><td class="num">2.9% of $50.00 + $0.30 = $1.75</td><td class="num">2.9% of $48.60 + $0.30 = $1.71</td><td class="num">2.9% of $2,000.00 + $0.30 = $58.30</td></tr>
+<tr><td>Total Whatnot fees</td><td class="num">$5.75</td><td class="num">$4.81</td><td class="num">$178.30</td></tr>
+<tr><td>Payout before your costs</td><td class="num">$44.25</td><td class="num">$40.19</td><td class="num">$1,821.70</td></tr>
+<tr><td>Item cost + shipping cost</td><td class="num">$15.00 + $6.00</td><td class="num">$10.00 + $5.00</td><td class="num">$1,200.00 + $15.00</td></tr>
+<tr><td><strong>Net profit</strong></td><td class="num"><strong>$23.25</strong></td><td class="num"><strong>$25.19</strong></td><td class="num"><strong>$606.70</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 2 in detail: sales tax is 8% of $45.00 = $3.60, so processing applies to $48.60: 2.9% = $1.4094, plus $0.30 = $1.7094, rounded to $1.71. Commission is 7.75% of the $40.00 item price = $3.10. Fees total $4.81. You receive $45.00, pay $15.00 in costs and $4.81 in fees, and keep $25.19.</p>
+<p>Example 3 follows Whatnot's own example of the high-value promotion: a US seller selling a $2,000 item in a qualifying category pays the standard 8% commission on the first $1,500, which is $120, and 0% on the remaining $500.</p>
+
+<h2 id="fee-table">What are Whatnot's commission rates by category and tier?</h2>
+<p>US rates below are from Whatnot's seller fees page, checked December 15, 2026. The new tiered structure took effect September 21, 2026 for existing sellers. Each rate is charged on the item sale price, and payment processing of 2.9% + $0.30 is added on top.</p>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Category group</th><th>Standard (under $15K)</th><th>Tier 1 ($15K)</th><th>Tier 2 ($35K)</th><th>Tier 3 ($50K)</th><th>Tier 4 ($100K)</th><th>Tier 5 ($250K)</th><th>Tier 6 ($500K+)</th></tr></thead>
+<tbody>
+<tr><td>Sports</td><td>8%</td><td>7.75%</td><td>7.5%</td><td>7.25%</td><td>7%</td><td>6.75%</td><td>6.5%</td></tr>
+<tr><td>Trading Card Games</td><td>8%</td><td>7.75%</td><td>7.5%</td><td>7.25%</td><td>7%</td><td>6.75%</td><td>6.5%</td></tr>
+<tr><td>Fashion</td><td>8%</td><td>7%</td><td>6.5%</td><td>5.5%</td><td>5%</td><td>4.5%</td><td>4.5%</td></tr>
+<tr><td>Other Collectibles</td><td>8%</td><td>7.25%</td><td>6.5%</td><td>6%</td><td>5%</td><td>5%</td><td>5%</td></tr>
+<tr><td>Coins &amp; Money</td><td>4%</td><td>3.9%</td><td>3.8%</td><td>3.7%</td><td>3.6%</td><td>3.55%</td><td>3.5%</td></tr>
+<tr><td>Other</td><td>8%</td><td>7%</td><td>6.5%</td><td>5.5%</td><td>4%</td><td>4%</td><td>4%</td></tr>
+</tbody>
+</table>
+</div>
+<p>Whatnot's help page lists rates by these six groups, but it does not list which individual categories belong to each group. The groupings in the calculator's dropdown come from the category rate data on Whatnot's public "How Fees Work" page, which shows each category's rate at every tier. Your Seller Hub shows the exact rate for your account. Whatnot says custom rates as low as 3% are available to some high-volume sellers; those are not included here.</p>
+
+<h2 id="fees-explained">How do Whatnot's fees work?</h2>
+<p>Whatnot splits seller fees into two parts. Commission is Whatnot's share of the sale, and it is the part that drops as your sales grow. Payment processing is the cost of handling the buyer's payment, and it stays the same at every tier.</p>
+<p>The main difference from eBay or Etsy is the commission base. Whatnot charges commission on the item price only, so a buyer who pays for shipping or sales tax does not raise your commission. Those amounts do raise the payment processing fee, because processing is charged on the total order value.</p>
+<p>For live sales, Whatnot says the rate is based on the category of the show. For marketplace (non-live) sales, it is based on the category of the product.</p>
+<p>The high-value promotion gives 0% commission on the part of an individual order over $1,500 in Comics &amp; Anime, Toys &amp; Hobbies, Coins &amp; Money, Trading Card Games, Entertainment Cards, Sports Singles subcategories, Bags &amp; Accessories, and Jewelry &amp; Watches. Sports breaks and Surprise Products are excluded. Whatnot describes it as a limited-time promotion and does not give an end date.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How much does Whatnot take from a $50 sale?</h3>
+<p>For a standard-tier US seller in most categories, with free shipping and no sales tax, Whatnot takes 8% commission ($4.00) plus 2.9% + $0.30 processing ($1.75), or $5.75 in total. You receive $44.25 before your own costs. In Coins &amp; Money the commission is 4% ($2.00), so fees are $3.75.</p>
+<h3>Does Whatnot charge commission on shipping?</h3>
+<p>No. Whatnot calculates commission on the item's sale price only. Shipping and taxes paid by the buyer are left out. They are included in the payment processing fee, which is 2.9% of the total order value plus $0.30.</p>
+<h3>How do Whatnot's commission tiers work?</h3>
+<p>Your total sales across all categories over a four-week period set your tier, and your tier sets your commission rate for the next four-week period. The US tiers start at $15,000, $35,000, $50,000, $100,000, $250,000 and $500,000. Your rate is locked for the whole period, so crossing a threshold lowers your rate only from the next period.</p>
+<h3>What is the payment processing fee on Whatnot?</h3>
+<p>For US sellers it is 2.9% of the total order value paid by the buyer, including the item price, buyer-paid shipping and taxes, plus $0.30 per transaction. Lower commission tiers do not reduce it.</p>
+<h3>Does Whatnot charge a fee to list an item?</h3>
+<p>Whatnot's seller fees pages describe commission and payment processing as the fees deducted from each purchase. They do not list a listing or insertion fee.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-seller-fees" rel="noopener">Whatnot Help Center: Whatnot seller fees</a> (updated December 9, 2026; checked December 15, 2026)</li>
+<li><a href="https://www.whatnot.com/seller/fees" rel="noopener">Whatnot: How Fees Work</a> (checked December 15, 2026; used for the category groupings)</li>
+<li><a href="https://help.whatnot.com/hc/en-us/articles/27912945518733-Reduced-Commission-on-High-Value-Orders" rel="noopener">Whatnot Help Center: Reduced Commission on High-Value Orders</a> (checked December 15, 2026)</li>
+</ul>
+<p>Two points are assumptions: the $0.30 "per transaction" fee is counted once per sale, and each fee line is rounded to the nearest cent. Your Whatnot order receipt is the final word.</p>
+
+[[kit-cta]]
+
+<p>Related: <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>, <a href="/calculators/">All calculators</a>.</p>
