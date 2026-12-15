@@ -23,6 +23,10 @@ section: tools-templates
     <h3><a class="card-link" href="/calculators/usps-shipping-calculator/">USPS small-package shipping estimator</a></h3>
     <p>Ground Advantage, Priority Mail and cubic pricing side by side.</p>
   </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/pallet-profit-calculator/">Liquidation pallet and storage unit profit calculator</a></h3>
+    <p>All-in cost, profit, ROI, break-even resale value and sell-through, and a worth-it verdict.</p>
+  </div>
 </div>
 
 <h2 id="flip-ledger-spreadsheets">Flip Ledger spreadsheets</h2>

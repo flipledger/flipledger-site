@@ -22,6 +22,10 @@ crumb: Calculators
     <h3><a class="card-link" href="/calculators/usps-shipping-calculator/">USPS small-package shipping estimator</a></h3>
     <p>Ground Advantage, Priority Mail and cubic pricing by weight, dimensions, zone and commercial or retail rates.</p>
   </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/pallet-profit-calculator/">Liquidation pallet and storage unit profit calculator</a></h3>
+    <p>All-in cost, profit, ROI, break-even resale value and sell-through, and a worth-it verdict.</p>
+  </div>
 </div>
 
 <p>More calculators are planned, including a multi-marketplace fee comparison and a store platform cost calculator.</p>

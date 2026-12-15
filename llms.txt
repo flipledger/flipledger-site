@@ -9,6 +9,7 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 - [Calculators](https://flipledger.org/calculators/): Free calculators for small online sellers: eBay fees and profit, Etsy fees and profit, and USPS small-package shipping costs.
 - [eBay Fee and Profit Calculator](https://flipledger.org/calculators/ebay-fee-calculator/): Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.
 - [Etsy Fee and Profit Calculator](https://flipledger.org/calculators/etsy-fee-calculator/): Calculate Etsy listing, transaction, payment processing and Offsite Ads fees and your net profit on a sale. For US sellers, with worked examples and sources.
+- [Liquidation Pallet and Storage Unit Profit Calculator](https://flipledger.org/calculators/pallet-profit-calculator/): Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer's premium, tax, freight and platform fees.
 - [USPS Small-Package Shipping Cost Estimator](https://flipledger.org/calculators/usps-shipping-calculator/): Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.
 - [Whatnot Fee and Profit Calculator](https://flipledger.org/calculators/whatnot-fee-calculator/): Work out Whatnot commission by category and sales tier, the payment processing fee, your payout and net profit on a sale. For US sellers, with worked examples and sources.
 
@@ -33,6 +34,7 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 - [How to Turn Off eBay's AI Listing Tool (Magical Listing and AI Descriptions)](https://flipledger.org/marketplaces/how-to-turn-off-ebay-ai-listing-tool/): Can you turn off eBay's Magical Listing AI tool or the AI description generator? What eBay lets you switch off, the routes sellers report, and what to do instead.
 - [How to Optimize Amazon Listings for Alexa for Shopping (Formerly Rufus)](https://flipledger.org/marketplaces/optimize-amazon-listings-alexa-for-shopping/): Rufus was renamed Alexa for Shopping on May 13, 2026. What Amazon officially says its shopping assistant reads, what sellers and agencies claim, and a practical listing checklist.
 - [Got a 1099-K from eBay, Etsy or PayPal? What to Do Now](https://flipledger.org/tools-templates/got-a-1099-k-what-to-do/): Got a Form 1099-K from eBay, Etsy, PayPal or another marketplace? What the form shows, why the gross amount isn't your profit, the 2026 reporting threshold, personal items sold at a loss, how to reconcile with platform reports, and a free reconciliation calculator.
+- [How to Tell If a Liquidation Pallet Is Worth Buying](https://flipledger.org/tools-templates/is-a-liquidation-pallet-worth-buying/): How to judge a liquidation pallet or storage unit before you bid: manifested vs unmanifested loads, buyer's premium and sales tax, hidden costs, sell-through and time, red flags, and the break-even math.
 
 ## About
 

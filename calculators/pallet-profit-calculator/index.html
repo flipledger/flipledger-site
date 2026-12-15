@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidation Pallet and Storage Unit Profit Calculator | Flip Ledger</title>
+<meta name="description" content="Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer&#x27;s premium, tax, freight and platform fees.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://flipledger.org/calculators/pallet-profit-calculator/">
+<meta property="og:site_name" content="Flip Ledger">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liquidation Pallet and Storage Unit Profit Calculator | Flip Ledger">
+<meta property="og:description" content="Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer&#x27;s premium, tax, freight and platform fees.">
+<meta property="og:url" content="https://flipledger.org/calculators/pallet-profit-calculator/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Liquidation Pallet and Storage Unit Profit Calculator | Flip Ledger">
+<meta name="twitter:description" content="Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer&#x27;s premium, tax, freight and platform fees.">
+<meta name="theme-color" content="#0f2744">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://flipledger.org/#organization", "name": "Flip Ledger", "url": "https://flipledger.org/", "logo": "https://flipledger.org/favicon.svg", "email": "steeltundra82+contact@mail.grokbot.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flipledger.org/"}, {"@type": "ListItem", "position": 2, "name": "Pallet Profit Calculator", "item": "https://flipledger.org/calculators/pallet-profit-calculator/"}]}, {"@type": "WebApplication", "name": "Liquidation Pallet and Storage Unit Profit Calculator", "url": "https://flipledger.org/calculators/pallet-profit-calculator/", "description": "Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer's premium, tax, freight and platform fees.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://flipledger.org/#organization"}, "dateModified": "2026-12-15"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if a liquidation pallet is worth buying?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate the all-in cost, including buyer's premium, tax, freight and cleanup, then estimate what the sellable items will bring after platform fees and outbound shipping. If the profit is at least half of the all-in cost, the lot has a cushion. If it only just breaks even, a small error in your estimates turns it into a loss. Our guide on whether a liquidation pallet is worth buying walks through the checks."}}, {"@type": "Question", "name": "What is a good ROI on a liquidation pallet?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official standard. This calculator calls 50% or more on the all-in cost \"worth it\" and anything from 0% to under 50% \"marginal,\" because resale values and sell-through are estimates. If you know the merchandise well, you may accept less."}}, {"@type": "Question", "name": "Is the buyer's premium included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the premium percentage from the auction listing. Liquidation.com says its premium ranges from 5% to 10% and can differ by seller and listing. B-Stock Supply says its standard fee is 10% of the final bid price. Some storage auctions charge their own premiums and fees."}}, {"@type": "Question", "name": "Should I include sales tax on the purchase?", "acceptedAnswer": {"@type": "Answer", "text": "Include it if you will pay it. Liquidation marketplaces generally ask US buyers for a reseller's certificate, which can waive sales tax on goods bought for resale. If you don't have one, enter your tax rate."}}, {"@type": "Question", "name": "What sell-through rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use a rate based on lots like this one, not the best case. Returns, damaged goods, missing parts and items with no demand all lower sell-through. Run the calculator at your expected rate, then again 15 to 20 points lower, and compare both with the break-even sell-through."}}, {"@type": "Question", "name": "Does this work for storage units?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose \"Storage unit\" and enter the winning bid, any buyer's premium or buyer fee, hauling, and dump or cleaning costs. Storage units are sold as-is and often hold a lot of items with little resale value, so be conservative with the item count, values and sell-through."}}, {"@type": "Question", "name": "Which platform fee should I use?", "acceptedAnswer": {"@type": "Answer", "text": "The default is 13.6% plus $0.40 per order, eBay's final value fee for most categories for sellers without a Store. Other platforms and categories differ. For exact eBay fees by category and Store level, use the eBay fee calculator ."}}]}]}</script>
+<script src="/assets/js/pallet-calculator.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img src="/assets/img/logo-mark.svg" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-name">Flip Ledger</span><span class="brand-tag">the numbers behind selling online</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="/run-your-own-store/">Run Your Own Store</a></li>
+<li><a href="/marketplaces/">Marketplaces</a></li>
+<li><a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a></li>
+<li><a href="/marketing/">Marketing &amp; Selling More</a></li>
+<li><a href="/tools-templates/">Tools &amp; Templates</a></li>
+<li><a href="/calculators/" aria-current="page">Calculators</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="disclosure-bar"><span>Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</span></p>
+
+<main id="main" class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Pallet Profit Calculator</li></ol></nav>
+<h1>Liquidation Pallet and Storage Unit Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time>. Default eBay fee rate checked against eBay's selling fees page on December 14, 2026.</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> a liquidation pallet or storage unit is profitable only if what the sellable items bring in, after platform fees and outbound shipping, is more than everything you paid to get it: the price, buyer's premium, sales tax, freight or hauling, and cleanup. This calculator adds up your all-in cost, estimates revenue from your item count, average resale value and sell-through rate, and shows profit, ROI, the resale value per item you need to break even, and a verdict. The verdict is <strong>Worth it</strong> at an ROI of 50% or more, <strong>Marginal</strong> from 0% to under 50%, and <strong>Skip</strong> below 0%.</p>
+</div>
+
+<p>New to buying lots? Read <a href="/tools-templates/is-a-liquidation-pallet-worth-buying/">how to tell if a liquidation pallet is worth buying</a> first. It covers manifested and unmanifested loads, buyer's premiums, hidden costs and red flags.</p>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples and formulas below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="pallet-calc" class="calc-form" novalidate>
+    <h2 id="enter-the-lot">Enter the lot</h2>
+    <fieldset>
+      <legend>What are you buying?</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="pallet-kind" value="pallet" checked> Liquidation pallet or lot</label>
+        <label><input type="radio" name="pallet-kind" value="unit"> Storage unit</label>
+      </div>
+    </fieldset>
+    <div class="field-row">
+      <div class="field">
+        <label for="pallet-cost"><span id="pallet-cost-label">Pallet or lot price ($)</span><span class="hint">Winning bid or asking price, before fees</span></label>
+        <input type="number" id="pallet-cost" min="0" step="0.01" inputmode="decimal" value="400">
+      </div>
+      <div class="field">
+        <label for="pallet-premium">Buyer's premium (%)<span class="hint">0 if none is charged</span></label>
+        <input type="number" id="pallet-premium" min="0" step="0.1" inputmode="decimal" value="10">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="pallet-tax">Sales tax on the purchase (%)<span class="hint">0 if you buy with a resale certificate</span></label>
+        <input type="number" id="pallet-tax" min="0" max="20" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="pallet-ship">Shipping or hauling ($)<span class="hint">Freight, truck rental, fuel, tolls</span></label>
+        <input type="number" id="pallet-ship" min="0" step="0.01" inputmode="decimal" value="120">
+      </div>
+    </div>
+    <div class="field">
+      <label for="pallet-other">Other costs ($)<span class="hint">Cleaning, testing, dump fees, storage, supplies for sorting</span></label>
+      <input type="number" id="pallet-other" min="0" step="0.01" inputmode="decimal" value="40">
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="pallet-use-groups"> Split the items into groups with different resale values</label>
+    </div>
+    <div id="pallet-simple-fields">
+      <div class="field-row">
+        <div class="field">
+          <label for="pallet-count">Estimated number of items</label>
+          <input type="number" id="pallet-count" min="0" step="1" inputmode="numeric" value="100">
+        </div>
+        <div class="field">
+          <label for="pallet-value">Average resale value per item ($)<span class="hint">What a sold item brings, before fees</span></label>
+          <input type="number" id="pallet-value" min="0" step="0.01" inputmode="decimal" value="20">
+        </div>
+      </div>
+    </div>
+    <div id="pallet-group-fields" hidden>
+      <p class="small">Enter up to four groups. The calculator uses the total item count and the weighted average resale value.</p>
+      <div class="field-row">
+        <div class="field"><label for="pallet-g1-count">Group 1: items</label><input type="number" id="pallet-g1-count" min="0" step="1" inputmode="numeric" value="10"></div>
+        <div class="field"><label for="pallet-g1-value">Group 1: value each ($)</label><input type="number" id="pallet-g1-value" min="0" step="0.01" inputmode="decimal" value="60"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pallet-g2-count">Group 2: items</label><input type="number" id="pallet-g2-count" min="0" step="1" inputmode="numeric" value="30"></div>
+        <div class="field"><label for="pallet-g2-value">Group 2: value each ($)</label><input type="number" id="pallet-g2-value" min="0" step="0.01" inputmode="decimal" value="25"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pallet-g3-count">Group 3: items</label><input type="number" id="pallet-g3-count" min="0" step="1" inputmode="numeric" value="40"></div>
+        <div class="field"><label for="pallet-g3-value">Group 3: value each ($)</label><input type="number" id="pallet-g3-value" min="0" step="0.01" inputmode="decimal" value="12"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="pallet-g4-count">Group 4: items</label><input type="number" id="pallet-g4-count" min="0" step="1" inputmode="numeric" value="20"></div>
+        <div class="field"><label for="pallet-g4-value">Group 4: value each ($)</label><input type="number" id="pallet-g4-value" min="0" step="0.01" inputmode="decimal" value="5"></div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="pallet-sellthrough">Expected sell-through (%)<span class="hint">Share of items you expect to sell</span></label>
+        <input type="number" id="pallet-sellthrough" min="0" max="100" step="1" inputmode="decimal" value="75">
+      </div>
+      <div class="field">
+        <label for="pallet-fee">Average platform fee (%)<span class="hint">Default: eBay 13.6% for most categories, no Store</span></label>
+        <input type="number" id="pallet-fee" min="0" max="100" step="0.01" inputmode="decimal" value="13.6">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="pallet-per-order">Per order fee ($)<span class="hint">eBay: $0.40 per order over $10</span></label>
+        <input type="number" id="pallet-per-order" min="0" step="0.01" inputmode="decimal" value="0.40">
+      </div>
+      <div class="field">
+        <label for="pallet-outbound">Outbound shipping and packaging per sold item ($)<span class="hint">Only the part you pay, not the buyer</span></label>
+        <input type="number" id="pallet-outbound" min="0" step="0.01" inputmode="decimal" value="4">
+      </div>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2 id="your-result">Your result</h2>
+    <div class="result-main"><span class="label">Estimated profit</span><span class="value" id="pallet-out-profit">$0.00</span></div>
+    <div class="callout" id="pallet-verdict"><span class="callout-label">Verdict</span><p></p></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>Purchase price</td><td id="pallet-out-price">$0.00</td></tr>
+        <tr><td>Buyer's premium</td><td id="pallet-out-premium">$0.00</td></tr>
+        <tr><td>Sales tax on purchase</td><td id="pallet-out-tax">$0.00</td></tr>
+        <tr><td>Shipping or hauling</td><td id="pallet-out-ship">$0.00</td></tr>
+        <tr><td>Other costs</td><td id="pallet-out-other">$0.00</td></tr>
+        <tr class="total"><td>Total all-in cost</td><td id="pallet-out-allin">$0.00</td></tr>
+        <tr><td>Items in the lot</td><td id="pallet-out-count">0</td></tr>
+        <tr><td>Average resale value per item</td><td id="pallet-out-avg">$0.00</td></tr>
+        <tr><td>Items expected to sell</td><td id="pallet-out-sold">0</td></tr>
+        <tr><td>Expected revenue</td><td id="pallet-out-revenue">$0.00</td></tr>
+        <tr><td>Platform fee, percentage part</td><td id="pallet-out-feepct">$0.00</td></tr>
+        <tr><td>Per order fees</td><td id="pallet-out-perorder">$0.00</td></tr>
+        <tr><td>Total platform fees</td><td id="pallet-out-fees">$0.00</td></tr>
+        <tr><td>Outbound shipping and packaging</td><td id="pallet-out-outbound">$0.00</td></tr>
+        <tr class="total"><td>ROI on all-in cost</td><td id="pallet-out-roi">n/a</td></tr>
+        <tr><td>All-in cost per item in the lot</td><td id="pallet-out-cost-item">$0.00</td></tr>
+        <tr><td>All-in cost per item sold</td><td id="pallet-out-cost-sold">$0.00</td></tr>
+        <tr><td>Break-even resale value per sold item</td><td id="pallet-out-be-value">$0.00</td></tr>
+        <tr><td>Break-even sell-through</td><td id="pallet-out-be-sell">n/a</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Selling on eBay? Use the <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a> to check the exact fee for a category, Store level or promoted listing rate, then put the average here.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the pallet profit calculator work?</h2>
+<ol>
+<li><strong>All-in cost</strong> = purchase price + buyer's premium + sales tax on the purchase + shipping or hauling + other costs. The buyer's premium is a percentage of the purchase price. Sales tax is applied to the purchase price plus the buyer's premium.</li>
+<li><strong>Items expected to sell</strong> = number of items × sell-through rate. If you use item groups, the item count is the sum of the groups and the resale value is their weighted average.</li>
+<li><strong>Expected revenue</strong> = items expected to sell × average resale value per item.</li>
+<li><strong>Platform fees</strong> = fee percentage × revenue + per order fee × items expected to sell. The calculator assumes one item per order.</li>
+<li><strong>Profit</strong> = expected revenue − platform fees − outbound shipping and packaging − all-in cost.</li>
+<li><strong>ROI</strong> = profit ÷ all-in cost.</li>
+<li><strong>Break-even resale value per sold item</strong> = (all-in cost ÷ items expected to sell + outbound cost per item + per order fee) ÷ (1 − fee percentage). If your realistic average is below this, the lot loses money at that sell-through.</li>
+<li><strong>Break-even sell-through</strong> = all-in cost ÷ (number of items × net per sold item), where net per sold item = resale value × (1 − fee percentage) − per order fee − outbound cost per item.</li>
+</ol>
+<p>The calculator does not include your time, income tax, returns and refunds, or promoted listing fees unless you add them to the fee percentage. If buyers pay for shipping, leave that amount out of the outbound cost. If you charge shipping, remember that eBay charges its final value fee on shipping too, so add a little to the fee percentage.</p>
+
+<h2 id="verdict">What do the verdicts mean?</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Verdict</th><th>ROI on all-in cost</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><strong>Worth it</strong></td><td>50% or more</td><td>The lot has room for estimates that turn out too high. Still rerun it with lower numbers.</td></tr>
+<tr><td><strong>Marginal</strong></td><td>0% to under 50%</td><td>It makes money on paper, but a lower sell-through, a few returns or a bad estimate can wipe out the profit.</td></tr>
+<tr><td><strong>Skip</strong></td><td>Below 0%</td><td>The lot loses money at these numbers.</td></tr>
+</tbody>
+</table>
+</div>
+<p>These cutoffs are a rule of thumb chosen for this calculator, not an industry standard. Liquidation is uncertain: manifests can be off, condition varies, and some items never sell. A 50% target leaves a cushion for that and for the hours spent sorting, testing, listing and shipping. If your estimates are very reliable, for example a manifested lot of new items you have sold before, you may accept a lower return. If the lot is unmanifested or sold as-is, aim higher.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1: pallet</th><th class="num">Example 2: storage unit</th><th class="num">Example 3: pallet with tax</th></tr></thead>
+<tbody>
+<tr><td>Purchase price</td><td class="num">$400.00</td><td class="num">$300.00</td><td class="num">$600.00</td></tr>
+<tr><td>Buyer's premium</td><td class="num">10% = $40.00</td><td class="num">10% = $30.00</td><td class="num">10% = $60.00</td></tr>
+<tr><td>Sales tax on purchase</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num">8% of $660.00 = $52.80</td></tr>
+<tr><td>Shipping or hauling</td><td class="num">$120.00</td><td class="num">$60.00</td><td class="num">$150.00</td></tr>
+<tr><td>Other costs</td><td class="num">$40.00</td><td class="num">$40.00</td><td class="num">$50.00</td></tr>
+<tr><td><strong>Total all-in cost</strong></td><td class="num"><strong>$600.00</strong></td><td class="num"><strong>$430.00</strong></td><td class="num"><strong>$912.80</strong></td></tr>
+<tr><td>Items × average resale value</td><td class="num">100 × $20.00</td><td class="num">60 × $22.00</td><td class="num">80 × $25.00</td></tr>
+<tr><td>Sell-through (items sold)</td><td class="num">75% (75)</td><td class="num">65% (39)</td><td class="num">70% (56)</td></tr>
+<tr><td>Expected revenue</td><td class="num">$1,500.00</td><td class="num">$858.00</td><td class="num">$1,400.00</td></tr>
+<tr><td>Platform fees (13.6% + $0.40 per order)</td><td class="num">$204.00 + $30.00 = $234.00</td><td class="num">$116.69 + $15.60 = $132.29</td><td class="num">$190.40 + $22.40 = $212.80</td></tr>
+<tr><td>Outbound shipping and packaging</td><td class="num">75 × $4.00 = $300.00</td><td class="num">39 × $5.00 = $195.00</td><td class="num">56 × $6.00 = $336.00</td></tr>
+<tr><td><strong>Profit</strong></td><td class="num"><strong>$366.00</strong></td><td class="num"><strong>$100.71</strong></td><td class="num"><strong>−$61.60</strong></td></tr>
+<tr><td><strong>ROI</strong></td><td class="num"><strong>61.0%</strong></td><td class="num"><strong>23.4%</strong></td><td class="num"><strong>−6.7%</strong></td></tr>
+<tr><td>Break-even resale value per sold item</td><td class="num">$14.35</td><td class="num">$19.01</td><td class="num">$26.27</td></tr>
+<tr><td>Break-even sell-through</td><td class="num">46.6%</td><td class="num">52.7%</td><td class="num">75.1%</td></tr>
+<tr><td><strong>Verdict</strong></td><td class="num"><strong>Worth it</strong></td><td class="num"><strong>Marginal</strong></td><td class="num"><strong>Skip</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 1 in detail: the $400 price plus a 10% buyer's premium ($40), $120 freight and $40 of other costs is $600 all-in. At 75% sell-through, 75 of 100 items sell for $20 each, or $1,500. Fees are 13.6% of $1,500 = $204, plus 75 × $0.40 = $30. Outbound costs are 75 × $4 = $300. Profit is $1,500 − $234 − $300 − $600 = $366, and $366 ÷ $600 = 61.0% ROI. Each sold item needs to average $14.35 to break even, and the lot breaks even if 46.6% of items sell.</p>
+<p>Example 3 shows how tax and a lower sell-through change the picture. The lot needs $26.27 per sold item, but the estimate is $25.00, and it would need to sell 75.1% of items to break even.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="how-do-i-know-if-a-liquidation-pallet-is-worth-buying">How do I know if a liquidation pallet is worth buying?</h3>
+<p>Estimate the all-in cost, including buyer's premium, tax, freight and cleanup, then estimate what the sellable items will bring after platform fees and outbound shipping. If the profit is at least half of the all-in cost, the lot has a cushion. If it only just breaks even, a small error in your estimates turns it into a loss. Our guide on <a href="/tools-templates/is-a-liquidation-pallet-worth-buying/">whether a liquidation pallet is worth buying</a> walks through the checks.</p>
+<h3 id="what-is-a-good-roi-on-a-liquidation-pallet">What is a good ROI on a liquidation pallet?</h3>
+<p>There is no official standard. This calculator calls 50% or more on the all-in cost "worth it" and anything from 0% to under 50% "marginal," because resale values and sell-through are estimates. If you know the merchandise well, you may accept less.</p>
+<h3 id="is-the-buyer-s-premium-included">Is the buyer's premium included?</h3>
+<p>Yes. Enter the premium percentage from the auction listing. Liquidation.com says its premium ranges from 5% to 10% and can differ by seller and listing. B-Stock Supply says its standard fee is 10% of the final bid price. Some storage auctions charge their own premiums and fees.</p>
+<h3 id="should-i-include-sales-tax-on-the-purchase">Should I include sales tax on the purchase?</h3>
+<p>Include it if you will pay it. Liquidation marketplaces generally ask US buyers for a reseller's certificate, which can waive sales tax on goods bought for resale. If you don't have one, enter your tax rate.</p>
+<h3 id="what-sell-through-rate-should-i-use">What sell-through rate should I use?</h3>
+<p>Use a rate based on lots like this one, not the best case. Returns, damaged goods, missing parts and items with no demand all lower sell-through. Run the calculator at your expected rate, then again 15 to 20 points lower, and compare both with the break-even sell-through.</p>
+<h3 id="does-this-work-for-storage-units">Does this work for storage units?</h3>
+<p>Yes. Choose "Storage unit" and enter the winning bid, any buyer's premium or buyer fee, hauling, and dump or cleaning costs. Storage units are sold as-is and often hold a lot of items with little resale value, so be conservative with the item count, values and sell-through.</p>
+<h3 id="which-platform-fee-should-i-use">Which platform fee should I use?</h3>
+<p>The default is 13.6% plus $0.40 per order, eBay's final value fee for most categories for sellers without a Store. Other platforms and categories differ. For exact eBay fees by category and Store level, use the <a href="/calculators/ebay-fee-calculator/">eBay fee calculator</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="noopener">eBay: Selling fees</a> (checked December 14, 2026)</li>
+<li><a href="https://www.liquidation.com/c/HowToCalculateAuctionCosts" rel="noopener">Liquidation.com: How to calculate costs of an auction</a> (checked December 15, 2026)</li>
+<li><a href="https://www.liquidation.com/c/buyer/index.html" rel="noopener">Liquidation.com: Buyer FAQ</a> (checked December 15, 2026)</li>
+<li><a href="https://bstock.com/supplystore/faq/" rel="noopener">B-Stock Supply Auctions: FAQ</a> (checked December 15, 2026)</li>
+<li><a href="https://storageauctionservices.com/help/faq" rel="noopener">Storage Auction Services: FAQ</a> (checked December 15, 2026)</li>
+</ul>
+<p>The results are estimates based on the numbers you enter. They are not a guarantee of profit.</p>
+
+<aside class="lead-magnet kit-cta" aria-labelledby="kit-cta-title">
+  <div>
+    <h2 id="kit-cta-title">Get the full spreadsheet kit, pay what you want from $1</h2>
+    <p>Our own product, the Reseller Tax-Season Kit 2026, is one Excel and Google Sheets workbook for reseller taxes: 1099-K reconciliation by platform, a Schedule C summary, and expense, mileage and year-end inventory logs. It is a record-keeping worksheet, not tax advice.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn" href="https://payhip.com/b/tK5WD" rel="noopener" target="_blank">View the kit on Payhip</a>
+  </div>
+</aside>
+
+
+<p>Related: <a href="/tools-templates/is-a-liquidation-pallet-worth-buying/">How to tell if a liquidation pallet is worth buying</a>, <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/usps-shipping-calculator/">USPS shipping estimator</a>, <a href="/calculators/">All calculators</a>.</p>
+
+<div class="ad-slot below" data-label="Ad slot: below" aria-hidden="true"></div>
+<aside class="lead-magnet" aria-labelledby="leadmagnet-title">
+  <div>
+    <h2 id="leadmagnet-title">Reseller Tax-Season Kit 2026</h2>
+    <p>Our own spreadsheet kit for 1099-K reconciliation, a Schedule C summary, and expense, mileage and inventory logs. Pay what you want from $1. Buying it supports this site directly.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn" href="https://payhip.com/b/tK5WD" rel="noopener" target="_blank">Get the kit on Payhip</a>
+  </div>
+</aside>
+
+<!-- TODO(newsletter): signup is NOT wired up yet. When an email provider is chosen and approved,
+     set the form's action to the provider's form endpoint, set method="post", rename the email
+     input to the field name the provider expects, and remove the disabled attribute from the button. -->
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <p class="eyebrow">Newsletter</p>
+  <h2 id="newsletter-title">Fee change alerts and new calculators</h2>
+  <p>Get an email when eBay, Etsy, Amazon or USPS change their fees, plus new guides and free tools. No spam.</p>
+  <form class="newsletter-form" action="#" method="post" data-todo="newsletter-provider-not-configured">
+    <label for="newsletter-email">Email address</label>
+    <div class="newsletter-row">
+      <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <button type="submit" disabled>Sign up (opening soon)</button>
+    </div>
+  </form>
+  <p class="small muted">Signup isn't open yet.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-disclosure">Affiliate disclosure: Some links on Flip Ledger are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Commissions never decide what we recommend. <a href="/affiliate-disclosure/">Read the full disclosure</a>.</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/run-your-own-store/">Run Your Own Store</a></li>
+        <li><a href="/marketplaces/">Marketplaces</a></li>
+        <li><a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a></li>
+        <li><a href="/marketing/">Marketing &amp; Selling More</a></li>
+        <li><a href="/tools-templates/">Tools &amp; Templates</a></li>
+        <li><a href="/calculators/">Calculators</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </nav>
+    <p class="muted small">&copy; 2026 Flip Ledger. Calculators are estimates. Always check the fee on your marketplace or carrier statement.</p>
+  </div>
+</footer>
+
+</body>
+</html>
