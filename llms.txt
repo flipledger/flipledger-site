@@ -31,6 +31,7 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 - [How to Get Your Products Found in AI Search: A Guide for eBay, Amazon, Etsy, Shopify and Own-Store Sellers](https://flipledger.org/marketplaces/get-products-found-in-ai-search/): How eBay, Amazon, Etsy, Shopify and own-store sellers can get products found in ChatGPT, Google AI Overviews and AI Mode, Perplexity and Alexa for Shopping, with a channel comparison table.
 - [How to Turn Off eBay's AI Listing Tool (Magical Listing and AI Descriptions)](https://flipledger.org/marketplaces/how-to-turn-off-ebay-ai-listing-tool/): Can you turn off eBay's Magical Listing AI tool or the AI description generator? What eBay lets you switch off, the routes sellers report, and what to do instead.
 - [How to Optimize Amazon Listings for Alexa for Shopping (Formerly Rufus)](https://flipledger.org/marketplaces/optimize-amazon-listings-alexa-for-shopping/): Rufus was renamed Alexa for Shopping on May 13, 2026. What Amazon officially says its shopping assistant reads, what sellers and agencies claim, and a practical listing checklist.
+- [Got a 1099-K from eBay, Etsy or PayPal? What to Do Now](https://flipledger.org/tools-templates/got-a-1099-k-what-to-do/): Got a Form 1099-K from eBay, Etsy, PayPal or another marketplace? What the form shows, why the gross amount isn't your profit, the 2026 reporting threshold, personal items sold at a loss, how to reconcile with platform reports, and a free reconciliation calculator.
 
 ## About
 
