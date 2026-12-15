@@ -1,0 +1,15 @@
+<!-- TODO(newsletter): signup is NOT wired up yet. When an email provider is chosen and approved,
+     set the form's action to the provider's form endpoint, set method="post", rename the email
+     input to the field name the provider expects, and remove the disabled attribute from the button. -->
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <h2 id="newsletter-title">Fee change alerts and new calculators</h2>
+  <p>Get an email when eBay, Etsy, Amazon or USPS change their fees, plus new guides and free tools. No spam.</p>
+  <form class="newsletter-form" action="#" method="post" data-todo="newsletter-provider-not-configured">
+    <label for="newsletter-email">Email address</label>
+    <div class="newsletter-row">
+      <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <button type="submit" disabled>Sign up (opening soon)</button>
+    </div>
+  </form>
+  <p class="muted small">Signup isn't open yet. We'll turn it on before launch.</p>
+</section>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USPS Shipping Cost Estimator: Ground Advantage vs Priority vs Cubic | Flip Ledger</title>
+<meta name="description" content="Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://flipledger.org/calculators/usps-shipping-calculator/">
+<meta property="og:site_name" content="Flip Ledger">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USPS Shipping Cost Estimator: Ground Advantage vs Priority vs Cubic | Flip Ledger">
+<meta property="og:description" content="Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.">
+<meta property="og:url" content="https://flipledger.org/calculators/usps-shipping-calculator/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="USPS Shipping Cost Estimator: Ground Advantage vs Priority vs Cubic | Flip Ledger">
+<meta name="twitter:description" content="Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://flipledger.org/#organization", "name": "Flip Ledger", "url": "https://flipledger.org/", "logo": "https://flipledger.org/favicon.svg", "email": "steeltundra82+contact@mail.grokbot.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flipledger.org/"}, {"@type": "ListItem", "position": 2, "name": "USPS Shipping Estimator", "item": "https://flipledger.org/calculators/usps-shipping-calculator/"}]}, {"@type": "WebApplication", "name": "USPS Small-Package Shipping Cost Estimator", "url": "https://flipledger.org/calculators/usps-shipping-calculator/", "description": "Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://flipledger.org/#organization"}, "dateModified": "2026-12-14"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is USPS Ground Advantage cheaper than Priority Mail?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes, for small packages at the same weight and zone. At commercial rates to zone 5, a 12 oz package is $8.24 by Ground Advantage and $13.82 by Priority Mail. Priority Mail is faster on many routes and includes different packaging options, so compare delivery time as well as price."}}, {"@type": "Question", "name": "When is cubic pricing cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Cubic pricing tends to win for small packages that are heavy for their size, because the price depends on volume and zone, not weight. In Example 2, a 3 lb box of 0.111 cubic feet costs $9.92 by Ground Advantage Cubic and $12.12 by Ground Advantage."}}, {"@type": "Question", "name": "What is the difference between commercial and retail prices?", "acceptedAnswer": {"@type": "Answer", "text": "Commercial prices apply when you buy postage online, such as through Click-N-Ship or approved postage software. Retail prices are charged at the Post Office counter and are usually higher. For example, Ground Advantage under 1 lb to zone 5 is $8.24 commercial and $9.35 retail for packages up to 8 oz."}}, {"@type": "Question", "name": "How do I find my USPS zone?", "acceptedAnswer": {"@type": "Answer", "text": "The zone depends on the distance between your ZIP code and the buyer's ZIP code. USPS has a zone chart tool on Postal Explorer, and most label software shows the zone when you create a label."}}, {"@type": "Question", "name": "Are these the prices Pirate Ship or eBay charge?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. This estimator uses USPS's published commercial and retail prices. Resellers and marketplaces can offer their own rates, so check the price shown when you buy the label."}}]}]}</script>
+<script src="/assets/js/usps-rates.js" defer></script><script src="/assets/js/usps-calculator.js" defer></script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">Flip Ledger<span class="brand-tag">the numbers behind selling online</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="/run-your-own-store/">Run Your Own Store</a></li>
+<li><a href="/marketplaces/">Marketplaces</a></li>
+<li><a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a></li>
+<li><a href="/marketing/">Marketing &amp; Selling More</a></li>
+<li><a href="/tools-templates/">Tools &amp; Templates</a></li>
+<li><a href="/calculators/" aria-current="page">Calculators</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="disclosure-bar wrap">Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</p>
+</header>
+
+<main id="main" class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">USPS Shipping Estimator</li></ol></nav>
+<h1>USPS Small-Package Shipping Cost Estimator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time>. Rates: <span id="usps-effective">USPS prices effective October 4, 2026</span>.</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> for small packages, USPS Ground Advantage is usually the cheapest published option for light parcels, while cubic pricing can win for small, heavy boxes because it charges by size, not weight. At commercial rates to zone 5, a 12 oz package costs $8.24 by Ground Advantage and $13.82 by Priority Mail. A 3 lb box measuring 8 x 6 x 4 in costs $12.12 by Ground Advantage, $9.92 by Ground Advantage Cubic, and $17.41 by Priority Mail. Always confirm the price in your label software before buying.</p>
+</div>
+
+<p class="note"><strong>Rate note:</strong> the prices here are USPS's published commercial and retail prices, effective October 4, 2026, taken from USPS's own price files on December 14, 2026. Label services and marketplaces sometimes charge different negotiated rates. Treat the results as estimates and confirm them before you buy a label.</p>
+
+<noscript><p class="noscript">This estimator needs JavaScript. The worked examples and rate tables below show the same prices.</p></noscript>
+
+<div class="calc wide">
+  <form id="usps-calc" class="calc-form" novalidate>
+    <h2 id="enter-your-package">Enter your package</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="usps-lbs">Weight (lb)</label>
+        <input type="number" id="usps-lbs" min="0" step="1" inputmode="numeric" value="0">
+      </div>
+      <div class="field">
+        <label for="usps-oz">Weight (oz)</label>
+        <input type="number" id="usps-oz" min="0" step="0.1" inputmode="decimal" value="12">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Package type</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="usps-package" value="box" checked> Box or rigid package</label>
+        <label><input type="radio" name="usps-package" value="soft"> Soft pack or padded envelope</label>
+      </div>
+    </fieldset>
+    <div class="field-row three">
+      <div class="field">
+        <label for="usps-length">Length (in)</label>
+        <input type="number" id="usps-length" min="0" step="0.125" inputmode="decimal" value="9">
+      </div>
+      <div class="field">
+        <label for="usps-width">Width (in)</label>
+        <input type="number" id="usps-width" min="0" step="0.125" inputmode="decimal" value="6">
+      </div>
+      <div class="field" id="usps-height-field">
+        <label for="usps-height">Height (in)</label>
+        <input type="number" id="usps-height" min="0" step="0.125" inputmode="decimal" value="3">
+      </div>
+    </div>
+    <div class="field">
+      <label for="usps-zone">Zone<span class="hint">USPS zone from your ZIP code to the buyer's. Zone 1 is local, zone 8 is cross-country.</span></label>
+      <select id="usps-zone">
+        <option value="1">Zone 1</option>
+        <option value="2">Zone 2</option>
+        <option value="3">Zone 3</option>
+        <option value="4">Zone 4</option>
+        <option value="5" selected>Zone 5</option>
+        <option value="6">Zone 6</option>
+        <option value="7">Zone 7</option>
+        <option value="8">Zone 8</option>
+        <option value="9">Zone 9</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>Price type</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="usps-pricing" value="commercial" checked> Commercial (online labels, Click-N-Ship, postage software)</label>
+        <label><input type="radio" name="usps-pricing" value="retail"> Retail (Post Office counter)</label>
+      </div>
+    </fieldset>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2 id="estimated-prices">Estimated prices</h2>
+    <p id="usps-summary" class="small"><strong></strong></p>
+    <table class="results-table">
+      <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
+      <tbody id="usps-results"></tbody>
+    </table>
+    <p id="usps-flat" class="small"></p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the shipping estimator work?</h2>
+<ol>
+<li><strong>Weight.</strong> Ground Advantage prices packages under 1 lb by ounce tier. At commercial rates the 4, 8, 12 and 15.999 oz tiers cost the same. From 1 lb up, weight rounds up to the next pound. Priority Mail rounds any fraction of a pound up to the next whole pound.</li>
+<li><strong>Size.</strong> If the package is over 1 cubic foot (1,728 cubic inches), USPS charges the greater of actual weight and dimensional weight. Dimensional weight is length x width x height, each rounded up to the whole inch, divided by 139, rounded up.</li>
+<li><strong>Cubic tier.</strong> For cubic pricing, each dimension is rounded down to the nearest 1/4 inch, then multiplied and divided by 1,728 to get cubic feet. Ground Advantage Cubic has tiers from 0.10 to 1.00 cubic feet. Priority Mail Cubic goes up to 0.50 cubic feet. Both need a package of 20 lb or less with a longest side of 22 inches or less, and neither allows rolls or tubes. Soft packs and padded envelopes use length plus width instead.</li>
+<li><strong>Zone and price type.</strong> Prices rise with zone. Commercial prices apply to labels bought online or through postage software. Retail prices are what you pay at the Post Office counter. Cubic pricing is commercial only.</li>
+<li><strong>Nonstandard fees.</strong> A package with a longest side over 22 inches, or over 2 cubic feet, gets a nonstandard fee, which is added to Ground Advantage and Priority Mail prices.</li>
+</ol>
+<p>Not included: insurance, signature confirmation, hazardous materials or live animal fees, nonstandard characteristic fees (tubes, cans, wooden boxes), and any discount your label provider negotiates.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Package (commercial rates)</th><th class="num">Ground Advantage</th><th class="num">Priority Mail</th><th class="num">Ground Advantage Cubic</th><th class="num">Priority Mail Cubic</th></tr></thead>
+<tbody>
+<tr><td>Example 1: 12 oz, 9 x 6 x 3 in, zone 5</td><td class="num"><strong>$8.24</strong></td><td class="num">$13.82</td><td class="num">$9.04</td><td class="num">$13.87</td></tr>
+<tr><td>Example 2: 3 lb, 8 x 6 x 4 in, zone 5</td><td class="num">$12.12</td><td class="num">$17.41</td><td class="num"><strong>$9.92</strong></td><td class="num">$14.02</td></tr>
+<tr><td>Example 3: 2 lb, 12 x 9 x 2 in poly mailer, zone 8</td><td class="num">$13.42</td><td class="num">$17.22</td><td class="num"><strong>$10.68</strong></td><td class="num">$16.36</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Example 1:</strong> 9 x 6 x 3 = 162 cubic inches, or 0.094 cubic feet, which is tier 0.10. Ground Advantage at the under-1-lb commercial price is $8.24, the lowest.</li>
+<li><strong>Example 2:</strong> 8 x 6 x 4 = 192 cubic inches, or 0.111 cubic feet, which is tier 0.20. Ground Advantage Cubic at $9.92 beats Ground Advantage by weight at $12.12.</li>
+<li><strong>Example 3:</strong> a poly mailer is a soft pack, so the cubic tier comes from length plus width: 12 + 9 = 21 inches, which is tier 0.10. Ground Advantage Cubic at $10.68 beats Ground Advantage by weight at $13.42.</li>
+</ul>
+
+<h2 id="cubic-rules">Which packages qualify for cubic pricing?</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Rule</th><th>Ground Advantage Cubic</th><th>Priority Mail Cubic</th></tr></thead>
+<tbody>
+<tr><td>Maximum size</td><td>1.00 cubic foot</td><td>0.50 cubic foot</td></tr>
+<tr><td>Maximum weight</td><td>20 lb</td><td>20 lb</td></tr>
+<tr><td>Longest side</td><td>22 in or less</td><td>22 in or less</td></tr>
+<tr><td>Rolls or tubes</td><td>Not eligible</td><td>Not eligible</td></tr>
+<tr><td>Soft packs and padded envelopes</td><td>Length + width up to 36 in</td><td>Length + width up to 36 in</td></tr>
+<tr><td>Price type</td><td>Commercial only</td><td>Commercial only</td></tr>
+</tbody>
+</table>
+</div>
+
+<details class="rate-tables wide">
+<summary>Rate tables (editable)</summary>
+<p class="small">These are the USPS prices the estimator uses. You can type over any price, for example to test a new rate or your own negotiated rate. Changes last until you reload the page. <button type="button" class="btn secondary" id="usps-reset-rates">Reset rates</button></p>
+<div id="usps-rate-tables"></div>
+</details>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="is-usps-ground-advantage-cheaper-than-priority-mail">Is USPS Ground Advantage cheaper than Priority Mail?</h3>
+<p>Usually, yes, for small packages at the same weight and zone. At commercial rates to zone 5, a 12 oz package is $8.24 by Ground Advantage and $13.82 by Priority Mail. Priority Mail is faster on many routes and includes different packaging options, so compare delivery time as well as price.</p>
+<h3 id="when-is-cubic-pricing-cheaper">When is cubic pricing cheaper?</h3>
+<p>Cubic pricing tends to win for small packages that are heavy for their size, because the price depends on volume and zone, not weight. In Example 2, a 3 lb box of 0.111 cubic feet costs $9.92 by Ground Advantage Cubic and $12.12 by Ground Advantage.</p>
+<h3 id="what-is-the-difference-between-commercial-and-retail-prices">What is the difference between commercial and retail prices?</h3>
+<p>Commercial prices apply when you buy postage online, such as through Click-N-Ship or approved postage software. Retail prices are charged at the Post Office counter and are usually higher. For example, Ground Advantage under 1 lb to zone 5 is $8.24 commercial and $9.35 retail for packages up to 8 oz.</p>
+<h3 id="how-do-i-find-my-usps-zone">How do I find my USPS zone?</h3>
+<p>The zone depends on the distance between your ZIP code and the buyer's ZIP code. USPS has a zone chart tool on Postal Explorer, and most label software shows the zone when you create a label.</p>
+<h3 id="are-these-the-prices-pirate-ship-or-ebay-charge">Are these the prices Pirate Ship or eBay charge?</h3>
+<p>Not necessarily. This estimator uses USPS's published commercial and retail prices. Resellers and marketplaces can offer their own rates, so check the price shown when you buy the label.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.usps.com/business/prices/2026/s-ground-advantage-com.csv" rel="noopener">USPS: Ground Advantage commercial prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://www.usps.com/business/prices/2026/s-ground-advantage-retail.csv" rel="noopener">USPS: Ground Advantage retail prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://www.usps.com/business/prices/2026/s-ground-advantage-com-cubic.csv" rel="noopener">USPS: Ground Advantage commercial cubic prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://www.usps.com/business/prices/2026/s-pm-com.csv" rel="noopener">USPS: Priority Mail commercial prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://www.usps.com/business/prices/2026/s-pm-retail.csv" rel="noopener">USPS: Priority Mail retail prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://www.usps.com/business/prices/2026/s-pm-com-cubic.csv" rel="noopener">USPS: Priority Mail commercial cubic prices (CSV)</a> (checked December 14, 2026)</li>
+<li><a href="https://pe.usps.com/text/dmm300/notice123.htm" rel="noopener">USPS Notice 123 Price List, effective October 4, 2026</a> (checked December 14, 2026)</li>
+<li><a href="https://pe.usps.com/TEXT/DMM300/283.htm" rel="noopener">DMM 283: USPS Ground Advantage, commercial</a> (cubic rules, dimensional weight, nonstandard fees; checked December 14, 2026)</li>
+<li><a href="https://pe.usps.com/TEXT/DMM300/223.htm" rel="noopener">DMM 223: Priority Mail, commercial</a> (cubic rules, dimensional weight; checked December 14, 2026)</li>
+<li><a href="https://postcalc.usps.com/" rel="noopener">USPS Price Calculator</a> (to confirm a price)</li>
+</ul>
+
+<p>Related: <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>, <a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a>.</p>
+
+<!-- TODO(newsletter): signup is NOT wired up yet. When an email provider is chosen and approved,
+     set the form's action to the provider's form endpoint, set method="post", rename the email
+     input to the field name the provider expects, and remove the disabled attribute from the button. -->
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <h2 id="newsletter-title">Fee change alerts and new calculators</h2>
+  <p>Get an email when eBay, Etsy, Amazon or USPS change their fees, plus new guides and free tools. No spam.</p>
+  <form class="newsletter-form" action="#" method="post" data-todo="newsletter-provider-not-configured">
+    <label for="newsletter-email">Email address</label>
+    <div class="newsletter-row">
+      <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <button type="submit" disabled>Sign up (opening soon)</button>
+    </div>
+  </form>
+  <p class="muted small">Signup isn't open yet. We'll turn it on before launch.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-disclosure">Affiliate disclosure: Some links on Flip Ledger are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Commissions never decide what we recommend. <a href="/affiliate-disclosure/">Read the full disclosure</a>.</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/run-your-own-store/">Run Your Own Store</a></li>
+        <li><a href="/marketplaces/">Marketplaces</a></li>
+        <li><a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a></li>
+        <li><a href="/marketing/">Marketing &amp; Selling More</a></li>
+        <li><a href="/tools-templates/">Tools &amp; Templates</a></li>
+        <li><a href="/calculators/">Calculators</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </nav>
+    <p class="muted small">&copy; 2026 Flip Ledger. Calculators are estimates. Always check the fee on your marketplace or carrier statement.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+---
+title: eBay Fee and Profit Calculator
+seo_title: "eBay Fee and Profit Calculator (2026 Fees) | Flip Ledger"
+description: "Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources."
+updated: 2026-12-14
+crumb: eBay Fee Calculator
+app_name: "eBay Fee and Profit Calculator"
+faq_schema: true
+scripts: "/assets/js/ebay-calculator.js"
+---
+<h1>eBay Fee and Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time>. Fee rates checked against eBay's fee pages on the same date.</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> for most categories, an eBay seller without a Store pays a final value fee of 13.6% of the total amount of the sale, plus $0.40 per order (or $0.30 if the order is $10.00 or less). The total amount of the sale includes the item price, shipping charged to the buyer, and sales tax. Sellers with a Basic Store or higher pay 12.7% on most categories up to $2,500. On a $100 sale with free shipping and no sales tax, that is $14.00 in fees without a Store and $13.10 with a Basic or higher Store.</p>
+</div>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples and fee tables below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="ebay-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-price">Item sale price ($)</label>
+        <input type="number" id="ebay-price" min="0" step="0.01" inputmode="decimal" value="100">
+      </div>
+      <div class="field">
+        <label for="ebay-ship-charged">Shipping charged to buyer ($)</label>
+        <input type="number" id="ebay-ship-charged" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-item-cost">Item cost ($)<span class="hint">What you paid for the item</span></label>
+        <input type="number" id="ebay-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="ebay-ship-cost">Shipping label and supplies ($)</label>
+        <input type="number" id="ebay-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <fieldset>
+      <legend>eBay Store</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="ebay-store" value="none" checked> No Store or Starter Store</label>
+        <label><input type="radio" name="ebay-store" value="store"> Basic, Premium, Anchor or Enterprise Store</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="ebay-category">Category</label>
+      <select id="ebay-category"></select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ebay-ad">Promoted listing ad rate (%)<span class="hint">0 if not promoted</span></label>
+        <input type="number" id="ebay-ad" min="0" max="100" step="0.1" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="ebay-tax">Sales tax rate (%)<span class="hint">Charged to the buyer</span></label>
+        <input type="number" id="ebay-tax" min="0" max="20" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="ebay-other-cost">Other costs ($)<span class="hint">Optional, such as packaging you buy separately</span></label>
+      <input type="number" id="ebay-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="ebay-insertion"> Add a $0.35 insertion fee (you've used your free listings this month)</label>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="ebay-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>You receive (item + shipping charged)</td><td id="ebay-out-revenue">$0.00</td></tr>
+        <tr><td>Sales tax collected from buyer</td><td id="ebay-out-tax">$0.00</td></tr>
+        <tr><td>Total amount of the sale (fee base)</td><td id="ebay-out-total">$0.00</td></tr>
+        <tr><td>Final value fee, percentage part</td><td id="ebay-out-fvf-pct">$0.00</td></tr>
+        <tr><td>Per order fee</td><td id="ebay-out-per-order">$0.00</td></tr>
+        <tr><td>Final value fee, total</td><td id="ebay-out-fvf">$0.00</td></tr>
+        <tr id="ebay-row-ad"><td>Promoted listing fee</td><td id="ebay-out-ad">$0.00</td></tr>
+        <tr id="ebay-row-insertion" hidden><td>Insertion fee</td><td id="ebay-out-insertion">$0.00</td></tr>
+        <tr class="total"><td>Total eBay fees</td><td id="ebay-out-fees">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="ebay-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on what you receive: <strong id="ebay-out-margin">n/a</strong>. Share of what you receive that goes to eBay fees: <strong id="ebay-out-take">n/a</strong>.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the eBay fee calculator work?</h2>
+<ol>
+<li>It adds the item price, the shipping you charged the buyer, and sales tax. eBay calls this the <em>total amount of the sale</em>, and it is the base for both the final value fee and the promoted listing fee.</li>
+<li>It applies the final value fee percentage for your category and Store status. Some categories use one rate up to a price limit and a lower rate on the part above it. Others switch to a lower rate on the whole sale once the total passes a limit.</li>
+<li>It adds the per order fee: $0.30 for orders of $10.00 or less, $0.40 for orders over $10.00. Athletic shoes sold for $150 or more have no per order fee.</li>
+<li>If you enter a promoted listing ad rate, it adds that percentage of the total amount of the sale.</li>
+<li>Net profit = item price + shipping charged − item cost − shipping label and supplies − other costs − all eBay fees. Sales tax is not counted as income, because eBay collects it and pays it to the state.</li>
+</ol>
+<p>The calculator covers US sales on ebay.com for sellers meeting eBay's performance standards. It does not include international fees (1.65% when the buyer or delivery address is outside the US and you don't use eBay International Shipping), Below Standard seller fees, optional listing upgrades, dispute fees, or sales tax on eBay fees where that applies.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1</th><th class="num">Example 2</th><th class="num">Example 3</th></tr></thead>
+<tbody>
+<tr><td>Setup</td><td>Most categories, no Store</td><td>Most categories, no Store, 5% promoted, 8% sales tax</td><td>Most categories, Basic Store</td></tr>
+<tr><td>Item sale price</td><td class="num">$100.00</td><td class="num">$50.00</td><td class="num">$500.00</td></tr>
+<tr><td>Shipping charged to buyer</td><td class="num">$0.00</td><td class="num">$10.00</td><td class="num">$0.00</td></tr>
+<tr><td>Sales tax</td><td class="num">$0.00</td><td class="num">$4.80</td><td class="num">$0.00</td></tr>
+<tr><td>Total amount of the sale</td><td class="num">$100.00</td><td class="num">$64.80</td><td class="num">$500.00</td></tr>
+<tr><td>Final value fee, percentage part</td><td class="num">13.6% = $13.60</td><td class="num">13.6% = $8.81</td><td class="num">12.7% = $63.50</td></tr>
+<tr><td>Per order fee</td><td class="num">$0.40</td><td class="num">$0.40</td><td class="num">$0.40</td></tr>
+<tr><td>Promoted listing fee</td><td class="num">$0.00</td><td class="num">5% = $3.24</td><td class="num">$0.00</td></tr>
+<tr><td>Total eBay fees</td><td class="num">$14.00</td><td class="num">$12.45</td><td class="num">$63.90</td></tr>
+<tr><td>Item cost + shipping cost</td><td class="num">$40.00 + $8.00</td><td class="num">$20.00 + $9.00</td><td class="num">$200.00 + $15.00</td></tr>
+<tr><td><strong>Net profit</strong></td><td class="num"><strong>$38.00</strong></td><td class="num"><strong>$18.55</strong></td><td class="num"><strong>$221.10</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 2 in detail: sales tax is 8% of $60.00 = $4.80, so the fee base is $64.80. 13.6% of $64.80 = $8.8128, rounded to $8.81. Add the $0.40 per order fee and the promoted listing fee of 5% of $64.80 = $3.24. Fees total $12.45. You receive $60.00, pay $29.00 in costs and $12.45 in fees, and keep $18.55.</p>
+<p>eBay's own fixed-price example on its selling fees page gives the same kind of math: a $9,500 trading card with free shipping and 6% sales tax has a total sale of $10,070, and eBay lists the final value fee as 13.25% of $7,500 + 2.35% of $2,570 + $0.40 = $1,054.55.</p>
+
+<h2 id="fee-table">What are eBay's final value fees by category?</h2>
+<p>Rates below are for US sellers on ebay.com, as listed on eBay's fee pages on December 14, 2026. Every rate is charged on the total amount of the sale, plus the per order fee unless noted.</p>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Category</th><th>No Store or Starter Store</th><th>Basic, Premium, Anchor or Enterprise Store</th></tr></thead>
+<tbody>
+<tr><td>Most categories</td><td>13.6% up to $7,500; 2.35% on the part over $7,500</td><td>12.7% up to $2,500; 2.35% on the part over $2,500</td></tr>
+<tr><td>Books &amp; Magazines, Movies &amp; TV, Music (most)</td><td>15.3% up to $7,500; 2.35% over</td><td>15.3% up to $2,500; 2.35% over</td></tr>
+<tr><td>Trading cards, comics, collectible card games</td><td>13.25% up to $7,500; 2.35% over</td><td>12.35% up to $2,500; 2.35% over</td></tr>
+<tr><td>Most cameras, cell phones, consumer electronics, computers</td><td>13.6% (most categories rate)</td><td>9.35% up to $2,500; 2.35% over</td></tr>
+<tr><td>Coins &amp; Paper Money (except bullion)</td><td>13.25% up to $7,500; 2.35% over</td><td>9% up to $4,000; 2.35% over</td></tr>
+<tr><td>Women's Bags &amp; Handbags</td><td>15% if $2,000 or less; 9% if over $2,000</td><td>13% if $2,000 or less; 7% if over $2,000</td></tr>
+<tr><td>Jewelry (except watches)</td><td>15% if $5,000 or less; 9% if over $5,000</td><td>13% if $5,000 or less; 7% if over $5,000</td></tr>
+<tr><td>Watches, Parts &amp; Accessories</td><td>15% up to $1,000; 6.5% from $1,000 to $7,500; 3% over $7,500</td><td>12.5% up to $1,000; 4% from $1,000 to $5,000; 3% over $5,000</td></tr>
+<tr><td>Athletic shoes</td><td>8% if $150 or more (no per order fee); 13.6% if under $150</td><td>7% if $150 or more (no per order fee); 12.7% if under $150</td></tr>
+<tr><td>eBay Motors Parts &amp; Accessories (most)</td><td>13.6% (most categories rate)</td><td>11.5% up to $1,000; 2.35% over</td></tr>
+<tr><td>Guitars &amp; Basses</td><td>6.7% up to $7,500; 2.35% over</td><td>6.7% up to $2,500; 2.35% over</td></tr>
+</tbody>
+</table>
+</div>
+<p>eBay lists more category exceptions than fit in one calculator. If your category isn't in the dropdown, check eBay's Store selling fees page before relying on the result.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Does eBay charge fees on shipping and sales tax?</h3>
+<p>Yes. eBay calculates the final value fee on the total amount of the sale, which includes the item price, shipping and handling charged to the buyer, and sales tax. Promoted listing fees use the same total.</p>
+<h3>How much does eBay take from a $100 sale?</h3>
+<p>In most categories, with free shipping and no sales tax, a seller without a Store pays 13.6% + $0.40 = $14.00. A seller with a Basic Store or higher pays 12.7% + $0.40 = $13.10. If the buyer pays shipping or sales tax, the fee is higher because those amounts are part of the fee base.</p>
+<h3>Does an eBay Starter Store lower final value fees?</h3>
+<p>No. eBay's Store selling fees page lists the same final value fees for Starter Store subscribers as for sellers without a Store. Lower final value fees start with the Basic Store.</p>
+<h3>How is the promoted listing fee calculated?</h3>
+<p>For Promoted Listings with the general campaign strategy, the ad rate you set is charged as a percentage of the total sale amount, including shipping and tax, when the item sells within 30 days of a click on the ad. A 5% ad rate on a $64.80 total costs $3.24.</p>
+<h3>Is the sales tax included in my profit?</h3>
+<p>No. Sales tax is collected from the buyer and eBay pays it to the state. It raises your fees slightly, but it is not money you keep.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="noopener">eBay: Selling fees</a> (checked December 14, 2026)</li>
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809" rel="noopener">eBay: Store selling fees</a> (checked December 14, 2026)</li>
+<li><a href="https://www.ebay.com/help/selling/listings/listing-tips/promoted-listings?id=4164" rel="noopener">eBay: Promoted Listings general campaign strategy</a> (checked December 14, 2026)</li>
+</ul>
+<p>Two points are assumptions because eBay's pages don't spell them out: the $10.00 per order fee threshold is applied to the total amount of the sale, and each fee line is rounded to the nearest cent. Your eBay statement is the final word.</p>
+
+<p>Related: <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>, <a href="/calculators/usps-shipping-calculator/">USPS shipping estimator</a>, <a href="/marketplaces/">Marketplaces</a>.</p>

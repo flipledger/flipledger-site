@@ -1,0 +1,170 @@
+---
+title: Etsy Fee and Profit Calculator
+seo_title: "Etsy Fee and Profit Calculator for US Sellers (2026) | Flip Ledger"
+description: "Calculate Etsy listing, transaction, payment processing and Offsite Ads fees and your net profit on a sale. For US sellers, with worked examples and sources."
+updated: 2026-12-14
+crumb: Etsy Fee Calculator
+app_name: "Etsy Fee and Profit Calculator"
+faq_schema: true
+scripts: "/assets/js/etsy-calculator.js"
+---
+<h1>Etsy Fee and Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time>. Fee rates checked against Etsy's help pages on the same date.</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> a US Etsy seller pays a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping and gift wrap, and a payment processing fee of 3% + $0.25 on the order total including sales tax. On a $100 sale with free shipping and no sales tax, fees are $0.20 + $6.50 + $3.25 = $9.95, so you keep $90.05 before your own costs. An order that comes through an Offsite Ad adds 15% (or 12% for shops with $10,000 or more in sales over the past 365 days), capped at $100.</p>
+</div>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="etsy-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="etsy-price">Item price ($)</label>
+        <input type="number" id="etsy-price" min="0" step="0.01" inputmode="decimal" value="100">
+      </div>
+      <div class="field">
+        <label for="etsy-qty">Quantity</label>
+        <input type="number" id="etsy-qty" min="1" step="1" inputmode="numeric" value="1">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="etsy-shipping">Shipping charged to buyer ($)</label>
+        <input type="number" id="etsy-shipping" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="etsy-gift-wrap">Gift wrap charged ($)</label>
+        <input type="number" id="etsy-gift-wrap" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="etsy-item-cost">Item cost, per unit ($)</label>
+        <input type="number" id="etsy-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="etsy-ship-cost">Shipping label and supplies ($)</label>
+        <input type="number" id="etsy-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="etsy-tax">Sales tax rate (%)<span class="hint">Charged to the buyer</span></label>
+        <input type="number" id="etsy-tax" min="0" max="20" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="etsy-other-cost">Other costs ($)<span class="hint">Optional</span></label>
+        <input type="number" id="etsy-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Offsite Ads</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="etsy-offsite" value="0" checked> Not an Offsite Ads order</label>
+        <label><input type="radio" name="etsy-offsite" value="0.15"> Offsite Ads, 15%</label>
+        <label><input type="radio" name="etsy-offsite" value="0.12"> Offsite Ads, 12%</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="etsy-share-save"> Order came through my Share &amp; Save link (4% credit)</label>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="etsy-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>Item price x quantity</td><td id="etsy-out-items">$0.00</td></tr>
+        <tr><td>Order total before tax (items + shipping + gift wrap)</td><td id="etsy-out-base">$0.00</td></tr>
+        <tr><td>Sales tax collected from buyer</td><td id="etsy-out-tax">$0.00</td></tr>
+        <tr><td>Listing fee ($0.20 per unit)</td><td id="etsy-out-listing">$0.00</td></tr>
+        <tr><td>Transaction fee (6.5%)</td><td id="etsy-out-transaction">$0.00</td></tr>
+        <tr><td>Payment processing (3% + $0.25)</td><td id="etsy-out-processing">$0.00</td></tr>
+        <tr id="etsy-row-offsite" hidden><td>Offsite Ads fee</td><td id="etsy-out-offsite">$0.00</td></tr>
+        <tr id="etsy-row-sharesave" hidden><td>Share &amp; Save credit</td><td id="etsy-out-sharesave">$0.00</td></tr>
+        <tr class="total"><td>Total Etsy fees</td><td id="etsy-out-fees">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="etsy-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on the order total: <strong id="etsy-out-margin">n/a</strong>. Share of the order total that goes to Etsy fees: <strong id="etsy-out-take">n/a</strong>.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the Etsy fee calculator work?</h2>
+<ol>
+<li>Order total before tax = item price x quantity + shipping charged + gift wrap charged.</li>
+<li>Listing fee = $0.20 per unit sold. Etsy charges $0.20 when a listing is published, and $0.20 for each extra unit sold from a multi-quantity listing.</li>
+<li>Transaction fee = 6.5% of the order total before tax.</li>
+<li>Payment processing = 3% of the order total including sales tax, plus $0.25 per order.</li>
+<li>If the order came through an Offsite Ad, add 15% or 12% of the order total, up to $100.</li>
+<li>If the order came through your Share &amp; Save link, subtract a 4% credit on the order total before tax.</li>
+<li>Net profit = order total before tax − item, shipping and other costs − total Etsy fees.</li>
+</ol>
+<p>This calculator is for sellers with a US bank account who use Etsy Payments. Payment processing rates differ by country. It does not include the one-time shop setup fee, Etsy Ads (on-site ads), Etsy Plus, currency conversion, or shipping labels bought through Etsy.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1</th><th class="num">Example 2</th><th class="num">Example 3</th></tr></thead>
+<tbody>
+<tr><td>Setup</td><td>1 item, free shipping</td><td>2 items, buyer pays shipping, 8% sales tax</td><td>1 item, Offsite Ads 15% and Share &amp; Save</td></tr>
+<tr><td>Item price</td><td class="num">$100.00</td><td class="num">$20.00 x 2 = $40.00</td><td class="num">$45.00</td></tr>
+<tr><td>Shipping + gift wrap charged</td><td class="num">$0.00</td><td class="num">$8.00</td><td class="num">$5.00</td></tr>
+<tr><td>Order total before tax</td><td class="num">$100.00</td><td class="num">$48.00</td><td class="num">$50.00</td></tr>
+<tr><td>Sales tax</td><td class="num">$0.00</td><td class="num">$3.84</td><td class="num">$0.00</td></tr>
+<tr><td>Listing fee</td><td class="num">$0.20</td><td class="num">2 x $0.20 = $0.40</td><td class="num">$0.20</td></tr>
+<tr><td>Transaction fee (6.5%)</td><td class="num">$6.50</td><td class="num">$3.12</td><td class="num">$3.25</td></tr>
+<tr><td>Payment processing (3% + $0.25)</td><td class="num">$3.25</td><td class="num">3% of $51.84 + $0.25 = $1.81</td><td class="num">$1.75</td></tr>
+<tr><td>Offsite Ads fee</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num">$7.50</td></tr>
+<tr><td>Share &amp; Save credit</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num">-$2.00</td></tr>
+<tr><td>Total Etsy fees</td><td class="num">$9.95</td><td class="num">$5.33</td><td class="num">$10.70</td></tr>
+<tr><td>Item cost + shipping cost</td><td class="num">$30.00 + $5.00</td><td class="num">$12.00 + $6.00</td><td class="num">$10.00 + $5.50</td></tr>
+<tr><td><strong>Net profit</strong></td><td class="num"><strong>$55.05</strong></td><td class="num"><strong>$24.67</strong></td><td class="num"><strong>$23.80</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 2 in detail: the order total before tax is $48.00. Sales tax is 8% of $48.00 = $3.84, so processing applies to $51.84: 3% = $1.5552, plus $0.25 = $1.8052, rounded to $1.81. Fees are $0.40 + $3.12 + $1.81 = $5.33. Profit is $48.00 − $18.00 − $5.33 = $24.67.</p>
+
+<h2 id="etsy-fees-table">What are Etsy's fees for US sellers?</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Fee</th><th>Amount</th><th>Charged on</th></tr></thead>
+<tbody>
+<tr><td>Listing fee</td><td>$0.20</td><td>Each listing, and each extra unit sold from a multi-quantity listing</td></tr>
+<tr><td>Transaction fee</td><td>6.5%</td><td>Item price plus shipping and gift wrap (not sales tax for US sellers)</td></tr>
+<tr><td>Payment processing (US)</td><td>3% + $0.25</td><td>Total sale price including shipping and sales tax, per order</td></tr>
+<tr><td>Offsite Ads</td><td>15% or 12%, max $100 per order</td><td>Orders attributed to an Offsite Ad. 12% applies once the shop has made $10,000 or more in the past 365 days</td></tr>
+<tr><td>Share &amp; Save</td><td>4% credit</td><td>Order total before tax, for orders from your own trackable links</td></tr>
+<tr><td>Regulatory operating fee</td><td>Not charged to US sellers</td><td>Etsy Help lists it for sellers in the UK, France, Italy, India, Spain, Türkiye, Vietnam and Canada</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How much does Etsy take from a $100 sale?</h3>
+<p>For a US seller, with free shipping and no sales tax, Etsy takes $0.20 listing + $6.50 transaction + $3.25 processing = $9.95, about 10% of the sale. Shipping charged to the buyer and sales tax raise the fees.</p>
+<h3>Does Etsy charge fees on shipping?</h3>
+<p>Yes. The 6.5% transaction fee applies to the shipping and gift wrap you charge, and payment processing applies to the total including shipping and sales tax.</p>
+<h3>When do I pay the 15% Offsite Ads fee instead of 12%?</h3>
+<p>Shops that have always made less than $10,000 in any 365-day period pay 15% on orders attributed to Offsite Ads and can opt out. Once a shop reaches $10,000 in a 365-day period, the rate drops to 12%, and the shop must take part.</p>
+<h3>Do US sellers pay Etsy's regulatory operating fee?</h3>
+<p>No. Etsy's help page lists the regulatory operating fee for sellers in the UK, France, Italy, India, Spain, Türkiye, Vietnam and Canada.</p>
+<h3>What is Share &amp; Save?</h3>
+<p>Share &amp; Save refunds 4% of the order total before tax when a buyer orders within 30 days of clicking a trackable link you shared, such as in a social media bio or newsletter.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" rel="noopener">Etsy Help: What are the Fees and Taxes for Selling on Etsy?</a> (checked December 14, 2026)</li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" rel="noopener">Etsy Help: What are Payment Processing Fees for Selling on Etsy?</a> (checked December 14, 2026)</li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" rel="noopener">Etsy Help: How Etsy's Offsite Ads Work</a> (checked December 14, 2026)</li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-Program" rel="noopener">Etsy Help: Share &amp; Save Program</a> (checked December 14, 2026)</li>
+<li><a href="https://www.etsy.com/legal/fees/" rel="noopener">Etsy: Fees &amp; Payments Policy</a> (listing $0.20 and transaction 6.5% confirmed from search excerpts on December 14, 2026; the page did not load directly for us)</li>
+</ul>
+<p>One point is an assumption: the Offsite Ads fee is calculated here on the order total before sales tax, the same base as the transaction fee. Etsy's help pages describe it as a percentage of the "order total" without saying whether sales tax is included.</p>
+
+<p>Related: <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/usps-shipping-calculator/">USPS shipping estimator</a>, <a href="/marketplaces/">Marketplaces</a>.</p>
