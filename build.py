@@ -50,6 +50,13 @@ SECTION_BY_SLUG = {s["slug"]: s for s in SECTIONS}
 
 # Top-level files/folders the build owns and may overwrite.
 STATIC_DIRS = ["assets"]
+
+# Reserved ad slots. They are empty and invisible on the live site; add ?dev=ads to a URL to
+# see them outlined. Heights are fixed in CSS so future ads do not shift the layout.
+def ad_slot(kind):
+    return f'<div class="ad-slot {kind}" data-label="Ad slot: {kind}" aria-hidden="true"></div>'
+
+AFF_REL = "sponsored nofollow noopener"
 STATIC_FILES = ["CNAME", "robots.txt", "favicon.svg"]
 
 
@@ -143,6 +150,47 @@ def load_sources():
 
 def md_to_html(text):
     return markdown.markdown(text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"])
+
+
+def mark_affiliate_links(content):
+    """Any <a> whose class list contains 'affiliate' or 'cta' and that points off-site gets
+    rel="sponsored nofollow noopener" and target="_blank". Internal links are left alone."""
+    def repl(m):
+        tag = m.group(0)
+        cls = re.search(r'\sclass="([^"]*)"', tag)
+        classes = cls.group(1).split() if cls else []
+        href = re.search(r'\shref="([^"]*)"', tag)
+        if not href or not ({"affiliate", "cta"} & set(classes)):
+            return tag
+        h = href.group(1)
+        if not h.startswith("http") or h.startswith(SITE_URL):
+            return tag
+        if re.search(r'\srel="[^"]*"', tag):
+            tag = re.sub(r'\srel="[^"]*"', f' rel="{AFF_REL}"', tag)
+        else:
+            tag = tag[:-1] + f' rel="{AFF_REL}">'
+        if "target=" not in tag:
+            tag = tag[:-1] + ' target="_blank">'
+        return tag
+    return re.sub(r"<a\b[^>]*>", repl, content)
+
+
+def build_toc(content):
+    heads = re.findall(r'<h2([^>]*) id="([^"]+)"[^>]*>(.*?)</h2>', content)
+    if len(heads) < 4:
+        return ""
+    lis = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for _, i, t in heads)
+    return f'<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>{lis}</ol></nav>'
+
+
+def related_html(article, articles):
+    items = [a for a in articles if a is not article and a["section"] == article["section"]
+             and not a["meta"].get("draft") and "noindex" not in str(a["meta"].get("robots", ""))]
+    sec = SECTION_BY_SLUG[article["section"]]
+    lis = "".join(f'<li><a href="{a["url"]}">{html.escape(a["meta"].get("title", ""))}</a></li>' for a in items[:4])
+    lis += f'<li><a href="/{sec["slug"]}/">{html.escape(sec["title"])}</a>: all guides in this section</li>'
+    lis += '<li><a href="/calculators/">Free seller calculators</a></li>'
+    return f'<nav class="related" aria-labelledby="related-title"><h2 id="related-title">Related</h2><ul>{lis}</ul></nav>'
 
 
 def add_heading_ids(content):
@@ -241,7 +289,8 @@ def jsonld(meta, url, crumbs, faq, kind):
 
 
 def section_articles_html(section, articles):
-    items = [a for a in articles if a["section"] == section and not a["meta"].get("draft")]
+    items = [a for a in articles if a["section"] == section and not a["meta"].get("draft")
+             and not a["meta"].get("hidden") and "noindex" not in str(a["meta"].get("robots", ""))]
     if not items:
         return ""
     items.sort(key=lambda a: str(a["meta"].get("date", "")), reverse=True)
@@ -250,6 +299,48 @@ def section_articles_html(section, articles):
         f'<span class="muted"> &middot; Updated {fmt_date(a["meta"].get("updated", a["meta"].get("date", "")))}</span></li>'
         for a in items)
     return f'<h2 id="guides">Guides in this section</h2><ul class="article-list">{lis}</ul>'
+
+
+def write_llms_txt(written, articles):
+    """Write /llms.txt in the llmstxt.org format. Skips noindex pages and hidden articles."""
+    def listed(meta):
+        return "noindex" not in str(meta.get("robots", "")) and not meta.get("hidden")
+    by_url = {url: meta for out, url, meta in written if listed(meta)}
+    lines = [f"# {SITE_NAME}", "",
+             "> Fee, profit and shipping calculators and plain-English guides for small online sellers on eBay, Etsy, Amazon, Shopify and WooCommerce.",
+             "",
+             "Flip Ledger shows the fee math line by line, links the official fee pages, and dates each update.",
+             ""]
+    def entry(url, title, desc):
+        return f"- [{title}]({url_for(url)})" + (f": {desc}" if desc else "")
+    calcs = [u for u in by_url if u.startswith("/calculators/") and u != "/calculators/"]
+    if "/calculators/" in by_url or calcs:
+        lines.append("## Calculators")
+        lines.append("")
+        if "/calculators/" in by_url:
+            lines.append(entry("/calculators/", "Calculators", by_url["/calculators/"].get("description", "")))
+        for u in sorted(calcs):
+            lines.append(entry(u, by_url[u].get("title", ""), by_url[u].get("description", "")))
+        lines.append("")
+    lines += ["## Sections", ""]
+    for sec in SECTIONS:
+        u = f"/{sec['slug']}/"
+        if u in by_url:
+            lines.append(entry(u, sec["title"], by_url[u].get("description", "")))
+    lines.append("")
+    arts = [a for a in articles if listed(a["meta"]) and not a["meta"].get("draft")]
+    if arts:
+        lines += ["## Guides", ""]
+        for a in arts:
+            lines.append(entry(a["url"], a["meta"].get("title", ""), a["meta"].get("description", "")))
+        lines.append("")
+    lines += ["## About", ""]
+    for u, t in (("/about/", "About Flip Ledger"), ("/affiliate-disclosure/", "Affiliate disclosure"),
+                 ("/privacy/", "Privacy"), ("/contact/", "Contact")):
+        if u in by_url:
+            lines.append(entry(u, t, by_url[u].get("description", "")))
+    lines.append("")
+    (ROOT / "llms.txt").write_text("\n".join(lines))
 
 
 def build():
@@ -272,10 +363,16 @@ def build():
         content = content.replace("[[section-articles]]", section_articles_html(section, articles) if section else "")
         content = content.replace("[[contact-email]]", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>')
         content = add_heading_ids(content)
+        content = mark_affiliate_links(content)
+        # In-content ad slot after the second h2 on articles
+        if item["kind"] == "article" and not meta.get("no_ads"):
+            positions = [m.start() for m in re.finditer(r"<h2\b", content)]
+            if len(positions) >= 3:
+                content = content[:positions[2]] + ad_slot("in-content") + content[positions[2]:]
 
         crumbs = breadcrumbs(meta, url, item["kind"], item.get("section"))
         faq = extract_faq(content) if meta.get("faq_schema", False) else []
-        layout_name = meta.get("layout", "default")
+        layout_name = meta.get("layout", "article" if item["kind"] == "article" else "default")
         layout = layout_default if layout_name == "default" else (SRC / "layouts" / f"{layout_name}.html").read_text()
 
         updated = meta.get("updated", "")
@@ -291,6 +388,13 @@ def build():
             "jsonld": jsonld(meta, url, crumbs, faq, item["kind"]),
             "content": content, "year": str(dt.date.today().year),
             "updated": updated, "updated_human": fmt_date(updated) if updated else "",
+            "ad_below": "" if item["kind"] == "article" or meta.get("no_ads") else ad_slot("below"),
+            "toc": build_toc(content) if item["kind"] == "article" and not meta.get("no_toc") else "",
+            "related": related_html(item, articles) if item["kind"] == "article" else "",
+            "demo_note": ' <span>Preview page, not indexed</span>' if "noindex" in str(meta.get("robots", "")) else "",
+            "aside": ('<aside class="article-aside" aria-hidden="true"><div class="article-aside-inner">' + ad_slot("sidebar").replace('data-label="Ad slot: sidebar"', 'data-label="Ad slot: sidebar (600px reserved)"') + "</div></aside>"
+                      if item["kind"] == "article" and not meta.get("no_ads") else ""),
+            "aside_class": " has-aside" if item["kind"] == "article" and not meta.get("no_ads") else "",
         }
         out_html = render_template(layout, ctx)
         dest = ROOT / item["out"]
@@ -315,6 +419,7 @@ def build():
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls) + "\n</urlset>\n")
+    write_llms_txt(written, articles)
     print(f"Built {len(written)} pages.")
     return written
 

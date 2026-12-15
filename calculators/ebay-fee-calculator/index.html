@@ -16,17 +16,21 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="eBay Fee and Profit Calculator (2026 Fees) | Flip Ledger">
 <meta name="twitter:description" content="Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#0f2744">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://flipledger.org/#organization", "name": "Flip Ledger", "url": "https://flipledger.org/", "logo": "https://flipledger.org/favicon.svg", "email": "steeltundra82+contact@mail.grokbot.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flipledger.org/"}, {"@type": "ListItem", "position": 2, "name": "eBay Fee Calculator", "item": "https://flipledger.org/calculators/ebay-fee-calculator/"}]}, {"@type": "WebApplication", "name": "eBay Fee and Profit Calculator", "url": "https://flipledger.org/calculators/ebay-fee-calculator/", "description": "Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://flipledger.org/#organization"}, "dateModified": "2026-12-14"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does eBay charge fees on shipping and sales tax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. eBay calculates the final value fee on the total amount of the sale, which includes the item price, shipping and handling charged to the buyer, and sales tax. Promoted listing fees use the same total."}}, {"@type": "Question", "name": "How much does eBay take from a $100 sale?", "acceptedAnswer": {"@type": "Answer", "text": "In most categories, with free shipping and no sales tax, a seller without a Store pays 13.6% + $0.40 = $14.00. A seller with a Basic Store or higher pays 12.7% + $0.40 = $13.10. If the buyer pays shipping or sales tax, the fee is higher because those amounts are part of the fee base."}}, {"@type": "Question", "name": "Does an eBay Starter Store lower final value fees?", "acceptedAnswer": {"@type": "Answer", "text": "No. eBay's Store selling fees page lists the same final value fees for Starter Store subscribers as for sellers without a Store. Lower final value fees start with the Basic Store."}}, {"@type": "Question", "name": "How is the promoted listing fee calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For Promoted Listings with the general campaign strategy, the ad rate you set is charged as a percentage of the total sale amount, including shipping and tax, when the item sells within 30 days of a click on the ad. A 5% ad rate on a $64.80 total costs $3.24."}}, {"@type": "Question", "name": "Is the sales tax included in my profit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sales tax is collected from the buyer and eBay pays it to the state. It raises your fees slightly, but it is not money you keep."}}]}]}</script>
 <script src="/assets/js/ebay-calculator.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body class="">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">Flip Ledger<span class="brand-tag">the numbers behind selling online</span></a>
+    <a class="brand" href="/">
+      <img src="/assets/img/logo-mark.svg" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-name">Flip Ledger</span><span class="brand-tag">the numbers behind selling online</span></span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
 <li><a href="/run-your-own-store/">Run Your Own Store</a></li>
@@ -38,8 +42,8 @@
       </ul>
     </nav>
   </div>
-  <p class="disclosure-bar wrap">Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</p>
 </header>
+<p class="disclosure-bar"><span>Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</span></p>
 
 <main id="main" class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">eBay Fee Calculator</li></ol></nav>
@@ -203,10 +207,23 @@
 
 <p>Related: <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>, <a href="/calculators/usps-shipping-calculator/">USPS shipping estimator</a>, <a href="/marketplaces/">Marketplaces</a>.</p>
 
+<div class="ad-slot below" data-label="Ad slot: below" aria-hidden="true"></div>
+<aside class="lead-magnet" aria-labelledby="leadmagnet-title">
+  <div>
+    <h2 id="leadmagnet-title">Flip Ledger spreadsheets</h2>
+    <p>Our spreadsheets track reseller inventory and profit. They are our own product, and buying one supports this site directly.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn" href="https://payhip.com/b/tK5WD" rel="noopener" target="_blank">View on Payhip</a>
+    <a class="btn secondary" href="https://flipledgersheets.gumroad.com/l/fzqvdr" rel="noopener" target="_blank">View on Gumroad</a>
+  </div>
+</aside>
+
 <!-- TODO(newsletter): signup is NOT wired up yet. When an email provider is chosen and approved,
      set the form's action to the provider's form endpoint, set method="post", rename the email
      input to the field name the provider expects, and remove the disabled attribute from the button. -->
 <section class="newsletter" aria-labelledby="newsletter-title">
+  <p class="eyebrow">Newsletter</p>
   <h2 id="newsletter-title">Fee change alerts and new calculators</h2>
   <p>Get an email when eBay, Etsy, Amazon or USPS change their fees, plus new guides and free tools. No spam.</p>
   <form class="newsletter-form" action="#" method="post" data-todo="newsletter-provider-not-configured">
@@ -216,7 +233,7 @@
       <button type="submit" disabled>Sign up (opening soon)</button>
     </div>
   </form>
-  <p class="muted small">Signup isn't open yet. We'll turn it on before launch.</p>
+  <p class="small muted">Signup isn't open yet.</p>
 </section>
 
 </main>

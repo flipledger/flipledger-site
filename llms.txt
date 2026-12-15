@@ -1,0 +1,27 @@
+# Flip Ledger
+
+> Fee, profit and shipping calculators and plain-English guides for small online sellers on eBay, Etsy, Amazon, Shopify and WooCommerce.
+
+Flip Ledger shows the fee math line by line, links the official fee pages, and dates each update.
+
+## Calculators
+
+- [Calculators](https://flipledger.org/calculators/): Free calculators for small online sellers: eBay fees and profit, Etsy fees and profit, and USPS small-package shipping costs.
+- [eBay Fee and Profit Calculator](https://flipledger.org/calculators/ebay-fee-calculator/): Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.
+- [Etsy Fee and Profit Calculator](https://flipledger.org/calculators/etsy-fee-calculator/): Calculate Etsy listing, transaction, payment processing and Offsite Ads fees and your net profit on a sale. For US sellers, with worked examples and sources.
+- [USPS Small-Package Shipping Cost Estimator](https://flipledger.org/calculators/usps-shipping-calculator/): Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.
+
+## Sections
+
+- [Run Your Own Store](https://flipledger.org/run-your-own-store/): Compare Shopify, WooCommerce and BigCommerce on real monthly cost and fit for a small online store. Guides and cost breakdowns are on the way.
+- [Marketplaces](https://flipledger.org/marketplaces/): How much eBay, Amazon, Etsy and Facebook Marketplace take from a sale, with fee calculators for eBay and Etsy and worked examples.
+- [Shipping & Fulfillment](https://flipledger.org/shipping-fulfillment/): Find the cheapest way to ship small packages in the US, compare USPS Ground Advantage, Priority Mail and cubic pricing, and decide when a 3PL is worth it.
+- [Marketing & Selling More](https://flipledger.org/marketing/): How small online sellers can get more sales without wasting money on ads: marketplace promoted listings, email marketing apps and repeat buyers.
+- [Tools & Templates](https://flipledger.org/tools-templates/): Free fee and profit calculators, the Flip Ledger reseller spreadsheets, and guides to software for tracking inventory, fees and profit.
+
+## About
+
+- [About Flip Ledger](https://flipledger.org/about/): Flip Ledger explains the numbers behind selling online. Learn what the site covers, how we research fees, and what we will and won't claim.
+- [Affiliate disclosure](https://flipledger.org/affiliate-disclosure/): How Flip Ledger makes money from affiliate links and its own spreadsheets, and how that affects (and doesn't affect) our recommendations.
+- [Privacy](https://flipledger.org/privacy/): What information Flip Ledger collects, which is currently very little: no accounts, no advertising trackers, and calculators that run in your browser.
+- [Contact](https://flipledger.org/contact/): Contact Flip Ledger about corrections to fee figures, calculator problems, or questions about the site.

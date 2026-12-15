@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{{ robots }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="en_US">
+<meta property="article:modified_time" content="{{ updated }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="theme-color" content="#0f2744">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+{{{ jsonld }}}
+{{{ scripts }}}
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body class="article {{ body_class }}">
+<a class="skip-link" href="#main">Skip to content</a>
+{{> header }}
+<main id="main" class="wrap">
+{{{ breadcrumbs }}}
+<article class="article-layout{{{ aside_class }}}">
+<div class="article-main">
+<h1>{{ title }}</h1>
+<p class="article-meta"><span>By Flip Ledger team</span><span>Last updated <time datetime="{{ updated }}">{{ updated_human }}</time></span>{{{ demo_note }}}</p>
+{{{ toc }}}
+{{{ content }}}
+{{{ related }}}
+<div class="ad-slot below" data-label="Ad slot: below article (250px reserved)" aria-hidden="true"></div>
+</div>
+{{{ aside }}}
+</article>
+{{> leadmagnet }}
+{{> newsletter }}
+</main>
+{{> footer }}
+</body>
+</html>

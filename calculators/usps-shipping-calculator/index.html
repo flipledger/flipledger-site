@@ -16,17 +16,21 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="USPS Shipping Cost Estimator: Ground Advantage vs Priority vs Cubic | Flip Ledger">
 <meta name="twitter:description" content="Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#0f2744">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://flipledger.org/#organization", "name": "Flip Ledger", "url": "https://flipledger.org/", "logo": "https://flipledger.org/favicon.svg", "email": "steeltundra82+contact@mail.grokbot.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://flipledger.org/"}, {"@type": "ListItem", "position": 2, "name": "USPS Shipping Estimator", "item": "https://flipledger.org/calculators/usps-shipping-calculator/"}]}, {"@type": "WebApplication", "name": "USPS Small-Package Shipping Cost Estimator", "url": "https://flipledger.org/calculators/usps-shipping-calculator/", "description": "Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://flipledger.org/#organization"}, "dateModified": "2026-12-14"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is USPS Ground Advantage cheaper than Priority Mail?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes, for small packages at the same weight and zone. At commercial rates to zone 5, a 12 oz package is $8.24 by Ground Advantage and $13.82 by Priority Mail. Priority Mail is faster on many routes and includes different packaging options, so compare delivery time as well as price."}}, {"@type": "Question", "name": "When is cubic pricing cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "Cubic pricing tends to win for small packages that are heavy for their size, because the price depends on volume and zone, not weight. In Example 2, a 3 lb box of 0.111 cubic feet costs $9.92 by Ground Advantage Cubic and $12.12 by Ground Advantage."}}, {"@type": "Question", "name": "What is the difference between commercial and retail prices?", "acceptedAnswer": {"@type": "Answer", "text": "Commercial prices apply when you buy postage online, such as through Click-N-Ship or approved postage software. Retail prices are charged at the Post Office counter and are usually higher. For example, Ground Advantage under 1 lb to zone 5 is $8.24 commercial and $9.35 retail for packages up to 8 oz."}}, {"@type": "Question", "name": "How do I find my USPS zone?", "acceptedAnswer": {"@type": "Answer", "text": "The zone depends on the distance between your ZIP code and the buyer's ZIP code. USPS has a zone chart tool on Postal Explorer, and most label software shows the zone when you create a label."}}, {"@type": "Question", "name": "Are these the prices Pirate Ship or eBay charge?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. This estimator uses USPS's published commercial and retail prices. Resellers and marketplaces can offer their own rates, so check the price shown when you buy the label."}}]}]}</script>
 <script src="/assets/js/usps-rates.js" defer></script><script src="/assets/js/usps-calculator.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body class="">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">Flip Ledger<span class="brand-tag">the numbers behind selling online</span></a>
+    <a class="brand" href="/">
+      <img src="/assets/img/logo-mark.svg" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-name">Flip Ledger</span><span class="brand-tag">the numbers behind selling online</span></span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
 <li><a href="/run-your-own-store/">Run Your Own Store</a></li>
@@ -38,8 +42,8 @@
       </ul>
     </nav>
   </div>
-  <p class="disclosure-bar wrap">Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</p>
 </header>
+<p class="disclosure-bar"><span>Disclosure: Flip Ledger may earn a commission from links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</span></p>
 
 <main id="main" class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">USPS Shipping Estimator</li></ol></nav>
@@ -199,10 +203,23 @@
 
 <p>Related: <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee and profit calculator</a>, <a href="/shipping-fulfillment/">Shipping &amp; Fulfillment</a>.</p>
 
+<div class="ad-slot below" data-label="Ad slot: below" aria-hidden="true"></div>
+<aside class="lead-magnet" aria-labelledby="leadmagnet-title">
+  <div>
+    <h2 id="leadmagnet-title">Flip Ledger spreadsheets</h2>
+    <p>Our spreadsheets track reseller inventory and profit. They are our own product, and buying one supports this site directly.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn" href="https://payhip.com/b/tK5WD" rel="noopener" target="_blank">View on Payhip</a>
+    <a class="btn secondary" href="https://flipledgersheets.gumroad.com/l/fzqvdr" rel="noopener" target="_blank">View on Gumroad</a>
+  </div>
+</aside>
+
 <!-- TODO(newsletter): signup is NOT wired up yet. When an email provider is chosen and approved,
      set the form's action to the provider's form endpoint, set method="post", rename the email
      input to the field name the provider expects, and remove the disabled attribute from the button. -->
 <section class="newsletter" aria-labelledby="newsletter-title">
+  <p class="eyebrow">Newsletter</p>
   <h2 id="newsletter-title">Fee change alerts and new calculators</h2>
   <p>Get an email when eBay, Etsy, Amazon or USPS change their fees, plus new guides and free tools. No spam.</p>
   <form class="newsletter-form" action="#" method="post" data-todo="newsletter-provider-not-configured">
@@ -212,7 +229,7 @@
       <button type="submit" disabled>Sign up (opening soon)</button>
     </div>
   </form>
-  <p class="muted small">Signup isn't open yet. We'll turn it on before launch.</p>
+  <p class="small muted">Signup isn't open yet.</p>
 </section>
 
 </main>

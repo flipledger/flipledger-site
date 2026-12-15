@@ -16,11 +16,12 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ page_title }}">
 <meta name="twitter:description" content="{{ description }}">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#0f2744">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 {{{ jsonld }}}
 {{{ scripts }}}
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body class="{{ body_class }}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +29,8 @@
 <main id="main" class="wrap">
 {{{ breadcrumbs }}}
 {{{ content }}}
+{{{ ad_below }}}
+{{> leadmagnet }}
 {{> newsletter }}
 </main>
 {{> footer }}
