@@ -360,6 +360,8 @@ def build():
             content = body
         section = item.get("section") or meta.get("section")
         # placeholders usable inside content
+        # Markdown wraps a placeholder on its own line in <p>...</p>; unwrap so block HTML stays valid.
+        content = content.replace("<p>[[section-articles]]</p>", "[[section-articles]]")
         content = content.replace("[[section-articles]]", section_articles_html(section, articles) if section else "")
         content = content.replace("[[contact-email]]", f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>')
         content = add_heading_ids(content)

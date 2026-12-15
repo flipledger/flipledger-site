@@ -19,6 +19,11 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 - [Marketing & Selling More](https://flipledger.org/marketing/): How small online sellers can get more sales without wasting money on ads: marketplace promoted listings, email marketing apps and repeat buyers.
 - [Tools & Templates](https://flipledger.org/tools-templates/): Free fee and profit calculators, the Flip Ledger reseller spreadsheets, and guides to software for tracking inventory, fees and profit.
 
+## Guides
+
+- [Do eBay Listings Show Up in ChatGPT?](https://flipledger.org/marketplaces/do-ebay-listings-show-up-in-chatgpt/): Yes, eBay listings can appear in ChatGPT. See which AI crawlers eBay's robots.txt allows on listing pages, how ChatGPT picks products, and what sellers can control.
+- [How to Turn Off eBay's AI Listing Tool (Magical Listing and AI Descriptions)](https://flipledger.org/marketplaces/how-to-turn-off-ebay-ai-listing-tool/): Can you turn off eBay's Magical Listing AI tool or the AI description generator? What eBay lets you switch off, the routes sellers report, and what to do instead.
+
 ## About
 
 - [About Flip Ledger](https://flipledger.org/about/): Flip Ledger explains the numbers behind selling online. Learn what the site covers, how we research fees, and what we will and won't claim.
