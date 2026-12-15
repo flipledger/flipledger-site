@@ -129,7 +129,7 @@ Crosslist sells AI as an add-on: "Upgrade with AI" costs $4.99/month on top of p
 
 ## How should I choose an AI listing tool for eBay?
 
-- **You sell only on eBay and list casually:** start with eBay's free Magical Listing and AI description, and check every draft.
+- **You sell only on eBay and list casually:** start with eBay's free Magical Listing and AI description, and check every draft. The tool is free, but each sale still pays eBay fees, which the <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a> works out by category.
 - **You crosslist and want AI included:** List Perfectly includes AI listings on every plan. Vendoo includes AI from its Growth plan.
 - **You crosslist and want photo-to-draft AI plus automation:** Nifty includes AI listing generation on its crosslisting plans.
 - **You crosslist and only sometimes need AI:** Crosslist's $4.99 AI add-on keeps the base cost lower when you don't use AI.

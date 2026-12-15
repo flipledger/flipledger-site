@@ -74,7 +74,7 @@ Etsy's Help Center says: "Etsy has partnered with OpenAI, Google, and Microsoft 
 
 Etsy's robots.txt does not list OAI-SearchBot, ChatGPT-User, PerplexityBot or ClaudeBot by name as of December 14, 2026. Its default rules block account, cart and some listing sub-pages, but not listing pages in general.
 
-What Etsy sellers can do: write titles and descriptions that say what the item is, who it's for and what makes it different, fill in attributes, and use clear photos. Etsy controls which listings appear through its integrations, and we found no Etsy setting that lets a seller choose. For Etsy's own AI seller tools and a step-by-step look at the title suggestions, see [Etsy's AI listing tools](/marketplaces/etsy-ai-listing-tools-guide/).
+What Etsy sellers can do: write titles and descriptions that say what the item is, who it's for and what makes it different, fill in attributes, and use clear photos. Etsy controls which listings appear through its integrations, and we found no Etsy setting that lets a seller choose. For Etsy's own AI seller tools and a step-by-step look at the title suggestions, see [Etsy's AI listing tools](/marketplaces/etsy-ai-listing-tools-guide/). To see what an Etsy sale leaves you after fees, use the [Etsy fee and profit calculator](/calculators/etsy-fee-calculator/).
 
 ## How can Shopify sellers get products found in AI search?
 
