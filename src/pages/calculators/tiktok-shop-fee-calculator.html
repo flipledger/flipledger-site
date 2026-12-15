@@ -1,0 +1,186 @@
+---
+title: TikTok Shop Fee and Profit Calculator
+seo_title: "TikTok Shop Fee Calculator for US Sellers (2026 Referral Fees) | Flip Ledger"
+description: "Work out the TikTok Shop referral fee by category, affiliate commission, payout and net profit on a US sale, including the high-value tiered fee through December 31, 2026."
+updated: 2026-12-15
+crumb: TikTok Shop Fee Calculator
+app_name: "TikTok Shop Fee and Profit Calculator"
+faq_schema: true
+scripts: "/assets/js/tiktok-calculator.js"
+---
+<h1>TikTok Shop Fee and Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time>. <strong>Fees verified December 15, 2026</strong> against TikTok Shop's US seller pages (linked in <a href="#sources">Sources</a>).</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> a US TikTok Shop seller pays a referral fee of 6% on most categories, or 5% on Pre-Owned categories and some jewelry. The fee is charged on the item price after any seller discount, plus the shipping fee paid by the customer. On a $100 sale with free shipping, the 6% referral fee is $6.00, so you receive $94.00 before your own costs and any affiliate commission. If a creator sells the item through TikTok Shop's affiliate program, you also pay the commission rate you set for that product. TikTok Shop's official pages checked for this calculator do not list a separate payment processing fee.</p>
+</div>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples and fee tables below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="tiktok-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="tiktok-price">Item sale price ($)</label>
+        <input type="number" id="tiktok-price" min="0" step="0.01" inputmode="decimal" value="100">
+      </div>
+      <div class="field">
+        <label for="tiktok-discount">Seller discount ($)<span class="hint">Discount you funded on this item</span></label>
+        <input type="number" id="tiktok-discount" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="tiktok-ship-charged">Shipping charged to customer ($)</label>
+        <input type="number" id="tiktok-ship-charged" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="tiktok-affiliate">Affiliate commission rate (%)<span class="hint">0 if the sale didn't come through a creator</span></label>
+        <input type="number" id="tiktok-affiliate" min="0" max="100" step="0.1" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="tiktok-item-cost">Item cost ($)<span class="hint">What you paid for the item</span></label>
+        <input type="number" id="tiktok-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="tiktok-ship-cost">Shipping label and supplies ($)</label>
+        <input type="number" id="tiktok-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Referral fee rate</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="tiktok-rate" value="0.06" checked> 6%: most categories</label>
+        <label><input type="radio" name="tiktok-rate" value="0.05"> 5%: Pre-Owned, and some jewelry</label>
+      </div>
+    </fieldset>
+    <div class="field-row">
+      <div class="field">
+        <label for="tiktok-promo">High-value tiered fee (through December 31, 2026)<span class="hint">Only for eligible categories</span></label>
+        <select id="tiktok-promo">
+          <option value="0" selected>Not eligible</option>
+          <option value="1500">Eligible, $1,500 threshold (Collectible Coins &amp; Money)</option>
+          <option value="3000">Eligible, $3,000 threshold (new trading cards, new watches, electronics, sneakers and more)</option>
+          <option value="4500">Eligible, $4,500 threshold (pre-owned trading cards, watches, jewelry and more)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tiktok-other-cost">Other costs ($)<span class="hint">Optional</span></label>
+        <input type="number" id="tiktok-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="tiktok-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>Item price after seller discount</td><td id="tiktok-out-net">$0.00</td></tr>
+        <tr><td>Referral fee base (item after discount + shipping charged)</td><td id="tiktok-out-base">$0.00</td></tr>
+        <tr><td>Referral fee</td><td id="tiktok-out-referral">$0.00</td></tr>
+        <tr id="tiktok-row-affiliate" hidden><td>Affiliate commission</td><td id="tiktok-out-affiliate">$0.00</td></tr>
+        <tr class="total"><td>Total TikTok Shop fees</td><td id="tiktok-out-fees">$0.00</td></tr>
+        <tr><td>Payout before your costs</td><td id="tiktok-out-payout">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="tiktok-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on what you receive: <strong id="tiktok-out-margin">n/a</strong>. Share of what you receive that goes to TikTok Shop fees: <strong id="tiktok-out-take">n/a</strong>.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the TikTok Shop fee calculator work?</h2>
+<ol>
+<li>Referral fee base = item price − seller discount + shipping charged to the customer. TikTok Shop's formula is "Referral Fee Rate × (Net Sales − Seller Discount + Customer Shipping Fee)".</li>
+<li>Referral fee = 6% or 5% of that base, depending on the category.</li>
+<li>If the sale is in a category eligible for the high-value promotion and the base is above the category threshold, the normal rate applies up to the threshold and 2.9% applies only to the part above it.</li>
+<li>If you enter an affiliate commission rate, the calculator adds that percentage of the item price after your discount.</li>
+<li>Payout = referral fee base − referral fee − affiliate commission. Net profit = payout − item cost − shipping label and supplies − other costs. Sales tax is not part of the referral fee base and is not counted as income.</li>
+</ol>
+<p>This calculator is for US sellers. It does not include TikTok Shop campaign service fees, ads, Fulfilled by TikTok fees, refund administration fees, LIVE auction referral fee discounts, or sales tax on referral fees, which TikTok Shop charges to sellers with a business address in West Virginia or Texas.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1</th><th class="num">Example 2</th><th class="num">Example 3</th></tr></thead>
+<tbody>
+<tr><td>Setup</td><td>Most categories, free shipping</td><td>Pre-owned clothing, customer pays shipping, 15% affiliate commission</td><td>New trading card, $5,000, high-value tiered fee</td></tr>
+<tr><td>Item sale price</td><td class="num">$100.00</td><td class="num">$40.00</td><td class="num">$5,000.00</td></tr>
+<tr><td>Shipping charged to customer</td><td class="num">$0.00</td><td class="num">$6.00</td><td class="num">$0.00</td></tr>
+<tr><td>Referral fee base</td><td class="num">$100.00</td><td class="num">$46.00</td><td class="num">$5,000.00</td></tr>
+<tr><td>Referral fee</td><td class="num">6% = $6.00</td><td class="num">5% = $2.30</td><td class="num">6% of $3,000 + 2.9% of $2,000 = $238.00</td></tr>
+<tr><td>Affiliate commission</td><td class="num">$0.00</td><td class="num">15% of $40.00 = $6.00</td><td class="num">$0.00</td></tr>
+<tr><td>Total TikTok Shop fees</td><td class="num">$6.00</td><td class="num">$8.30</td><td class="num">$238.00</td></tr>
+<tr><td>Payout before your costs</td><td class="num">$94.00</td><td class="num">$37.70</td><td class="num">$4,762.00</td></tr>
+<tr><td>Item cost + shipping cost</td><td class="num">$35.00 + $5.00</td><td class="num">$8.00 + $6.50</td><td class="num">$3,500.00 + $20.00</td></tr>
+<tr><td><strong>Net profit</strong></td><td class="num"><strong>$54.00</strong></td><td class="num"><strong>$23.20</strong></td><td class="num"><strong>$1,242.00</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 2 in detail: the referral fee base is $40.00 + $6.00 = $46.00, and 5% of $46.00 = $2.30. The 15% affiliate commission is taken on the $40.00 item price, which is $6.00. Fees total $8.30. You receive $46.00, pay $14.50 in costs and $8.30 in fees, and keep $23.20.</p>
+<p>Example 3 uses TikTok Shop's own worked example: for an eligible category with a 6% base rate and a $3,000 threshold, a $5,000 base gives $3,000 × 6% + $2,000 × 2.9% = $238.</p>
+
+<h2 id="fee-table">What are TikTok Shop's referral fees by category?</h2>
+<p>Rates below are for US sellers, from TikTok Shop's "Referral Fees by Category" page (updated December 1, 2026), checked December 15, 2026.</p>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Fee</th><th>Rate</th><th>Charged on</th></tr></thead>
+<tbody>
+<tr><td>Referral fee, most categories</td><td>6%</td><td>Net sales − seller discount + customer shipping fee</td></tr>
+<tr><td>Referral fee, Pre-Owned categories</td><td>5%</td><td>Same base. Includes pre-owned bags, watches, footwear, clothing, luggage, refurbished phones and electronics, and collectible cards, figures, comics and coins</td></tr>
+<tr><td>Referral fee, Jewelry Accessories &amp; Derivatives</td><td>5%</td><td>Same base. Diamond, Gold, Jade, Platinum and Carat Gold, Ruby, Sapphire &amp; Emerald</td></tr>
+<tr><td>High-value tiered fee (October 30 to December 31, 2026)</td><td>Normal rate up to the threshold, 2.9% above it</td><td>Eligible categories only, listed below</td></tr>
+<tr><td>Affiliate commission</td><td>Set by the seller</td><td>Sales made through creators in TikTok Shop's affiliate program</td></tr>
+<tr><td>Separate payment processing fee</td><td>Not listed</td><td>Not found on the official pages checked. See the note under Sources</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Which categories get the high-value tiered fee?</h3>
+<p>From October 30 to December 31, 2026, TikTok Shop applies a lower 2.9% rate to the part of an eligible sale above a threshold. No sign-up is needed.</p>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Threshold</th><th>Eligible categories</th></tr></thead>
+<tbody>
+<tr><td>$1,500</td><td>Collectible Coins &amp; Money</td></tr>
+<tr><td>$3,000</td><td>New sports and non-sports trading cards; Sports Collectibles; new fashion watches; Luggage &amp; Bags; Phones &amp; Electronics and Computers &amp; Office Equipment; Toys &amp; Hobbies and Fashion Accessories; Tools &amp; Hardware; new shoes and sports footwear; sneakers</td></tr>
+<tr><td>$4,500</td><td>Pre-owned collectible trading cards; Jewelry Accessories &amp; Derivatives; pre-owned watches, luggage and bags, refurbished phones and electronics, and footwear</td></tr>
+</tbody>
+</table>
+</div>
+<p>After December 31, 2026, this promotion ends unless TikTok Shop extends it. Set the high-value option to "Not eligible" to see the normal fee.</p>
+
+<h2 id="fees-explained">How do TikTok Shop's fees work?</h2>
+<p>The referral fee is TikTok Shop's main seller fee. It is a percentage of what the customer paid for the item, after any discount you funded, plus any shipping the customer paid. Sales tax is left out. TikTok Shop's 2024 referral fee article describes the referral fee as covering all TikTok Shop fees except shipping and tax fees.</p>
+<p>Category matters less on TikTok Shop than on eBay. Almost every category is 6%, and the 5% rate is limited to Pre-Owned categories and a few jewelry categories.</p>
+<p>Affiliate commission is separate and optional. If you list a product in TikTok Shop's affiliate program, you choose the commission rate that creators earn when their videos or LIVE streams sell it. That makes creator sales cost more than sales from your own content.</p>
+<p>If an order is refunded, TikTok Shop refunds the referral fee but keeps a refund administration fee of 20% of the referral fee, capped at $5 per SKU type. Refunds before shipping that meet the auto-cancel rules have no refund administration fee.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How much does TikTok Shop take from a $100 sale?</h3>
+<p>In most categories, with free shipping and no affiliate commission, TikTok Shop takes a 6% referral fee, or $6.00, and you receive $94.00 before your own costs. In Pre-Owned categories the fee is 5%, or $5.00.</p>
+<h3>Does TikTok Shop charge a referral fee on shipping?</h3>
+<p>Yes. TikTok Shop's referral fee formula includes the shipping fee paid by the customer, so shipping you charge raises the referral fee.</p>
+<h3>Does TikTok Shop charge a separate payment processing fee?</h3>
+<p>We could not find a separate payment processing fee on TikTok Shop's official US seller pages. Its 2024 referral fee article says the referral fee "encompasses all TikTok Shop fees, with the exception of shipping and tax fees." Check your settlement statement to see every fee charged on your orders.</p>
+<h3>Which TikTok Shop categories have a 5% referral fee?</h3>
+<p>Pre-Owned categories, such as pre-owned bags, watches, footwear, clothing, refurbished phones and electronics, and collectible cards, figures, comics and coins, and the Jewelry Accessories &amp; Derivatives categories Diamond, Gold, Jade, Platinum and Carat Gold, and Ruby, Sapphire &amp; Emerald. All other categories listed are 6%.</p>
+<h3>How does the TikTok Shop affiliate commission affect profit?</h3>
+<p>You set the commission rate for each product in the affiliate program, and it is paid to the creator when their content makes the sale. A 15% commission on a $40 item costs $6.00 on top of the referral fee. Sales that don't come through a creator don't carry this commission.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&amp;lang=en" rel="noopener">TikTok Shop Seller University: TikTok Shop Referral Fees by Category</a> (updated December 1, 2026; checked December 15, 2026)</li>
+<li><a href="https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018" rel="noopener">TikTok Shop Seller University: TikTok Shop Referral Fee Updates - 2024</a> (checked December 15, 2026)</li>
+<li><a href="https://seller-us.tiktok.com/university/essay?knowledge_id=1017269682849550" rel="noopener">TikTok Shop Seller University: Sales Tax on Referral Fees</a> (checked December 15, 2026)</li>
+<li><a href="https://seller.tiktok.com/" rel="noopener">TikTok Shop US seller site</a> (checked December 15, 2026)</li>
+</ul>
+<p>Unverified: we could not confirm on an official page whether TikTok Shop charges US sellers a payment processing fee on top of the referral fee, so the calculator does not add one. Affiliate commission is treated as a percentage of the item price after your seller discount; TikTok Shop's pages we read do not spell out the commission base. Each fee line is rounded to the nearest cent. Your TikTok Shop settlement statement is the final word.</p>
+
+[[kit-cta]]
+
+<p>Related: <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/whatnot-fee-calculator/">Whatnot fee and profit calculator</a>, <a href="/calculators/">All calculators</a>.</p>

@@ -1,0 +1,144 @@
+---
+title: Mercari Fee and Profit Calculator
+seo_title: "Mercari Fee and Profit Calculator for US Sellers (2026) | Flip Ledger"
+description: "Work out Mercari's 10% selling fee, Instant Pay fee, your payout and net profit on a sale. For US sellers, with worked examples and sources."
+updated: 2026-12-15
+crumb: Mercari Fee Calculator
+app_name: "Mercari Fee and Profit Calculator"
+faq_schema: true
+scripts: "/assets/js/mercari-calculator.js"
+---
+<h1>Mercari Fee and Profit Calculator</h1>
+<p class="updated">Last updated: <time datetime="2026-12-15">December 15, 2026</time>. <strong>Fees verified December 15, 2026</strong> against Mercari's fee page (linked in <a href="#sources">Sources</a>).</p>
+
+<div class="answer">
+<p><strong>Short answer:</strong> a Mercari seller pays a 10% selling fee on the item price plus any shipping the buyer pays. There is no separate payment processing fee on listings created or updated since January 6, 2025. Moving money to your bank by direct deposit is free; Instant Pay to a debit card costs $3 per cash-out. On a $50 sale with free shipping, the selling fee is $5.00, so you receive $45.00 before your own costs.</p>
+</div>
+
+<noscript><p class="noscript">This calculator needs JavaScript. The worked examples below show the same math.</p></noscript>
+
+<div class="calc wide">
+  <form id="mercari-calc" class="calc-form" novalidate>
+    <h2>Enter your sale</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="mercari-price">Item sale price ($)</label>
+        <input type="number" id="mercari-price" min="0" step="0.01" inputmode="decimal" value="50">
+      </div>
+      <div class="field">
+        <label for="mercari-ship-charged">Shipping paid by buyer ($)<span class="hint">0 if you offer free shipping</span></label>
+        <input type="number" id="mercari-ship-charged" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="mercari-item-cost">Item cost ($)<span class="hint">What you paid for the item</span></label>
+        <input type="number" id="mercari-item-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+      <div class="field">
+        <label for="mercari-ship-cost">Shipping label and supplies ($)<span class="hint">The label cost you pay</span></label>
+        <input type="number" id="mercari-ship-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="mercari-other-cost">Other costs ($)<span class="hint">Optional</span></label>
+        <input type="number" id="mercari-other-cost" min="0" step="0.01" inputmode="decimal" value="0">
+      </div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="mercari-instant"> Count a $3 Instant Pay cash-out fee for this sale</label>
+    </div>
+    <button type="reset" class="btn secondary">Reset</button>
+  </form>
+
+  <div class="calc-results" aria-live="polite">
+    <h2>Your result</h2>
+    <div class="result-main"><span class="label">Net profit</span><span class="value" id="mercari-out-profit">$0.00</span></div>
+    <table class="results-table">
+      <tbody>
+        <tr><td>You receive (item + shipping paid by buyer)</td><td id="mercari-out-revenue">$0.00</td></tr>
+        <tr><td>Selling fee (10%)</td><td id="mercari-out-selling">$0.00</td></tr>
+        <tr id="mercari-row-instant" hidden><td>Instant Pay fee</td><td id="mercari-out-instant">$0.00</td></tr>
+        <tr class="total"><td>Total Mercari fees</td><td id="mercari-out-fees">$0.00</td></tr>
+        <tr><td>Payout before your costs</td><td id="mercari-out-payout">$0.00</td></tr>
+        <tr><td>Item, shipping and other costs</td><td id="mercari-out-costs">$0.00</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Profit margin on what you receive: <strong id="mercari-out-margin">n/a</strong>. Share of what you receive that goes to Mercari fees: <strong id="mercari-out-take">n/a</strong>.</p>
+  </div>
+</div>
+
+<h2 id="how-it-works">How does the Mercari fee calculator work?</h2>
+<ol>
+<li>Selling fee = 10% of the item price + shipping paid by the buyer.</li>
+<li>If you tick Instant Pay, $3 is added. Direct deposit has no fee.</li>
+<li>Payout = item price + shipping paid by the buyer − Mercari fees. Net profit = payout − item cost − shipping label and supplies − other costs.</li>
+</ol>
+<p>If you offer free shipping, the buyer pays $0 shipping, so the selling fee is 10% of the item price only, and you enter the label cost under shipping label and supplies. The calculator does not include Mercari Authenticate ($5), cancellation fees for sellers with frequent cancellations (5% of the item price, maximum $25), or the $2 fee for a failed direct deposit.</p>
+
+<h2 id="worked-examples">Worked examples</h2>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Line</th><th class="num">Example 1</th><th class="num">Example 2</th><th class="num">Example 3</th></tr></thead>
+<tbody>
+<tr><td>Setup</td><td>Free shipping, direct deposit</td><td>Buyer pays shipping</td><td>Free shipping, Instant Pay</td></tr>
+<tr><td>Item sale price</td><td class="num">$50.00</td><td class="num">$25.00</td><td class="num">$12.00</td></tr>
+<tr><td>Shipping paid by buyer</td><td class="num">$0.00</td><td class="num">$7.99</td><td class="num">$0.00</td></tr>
+<tr><td>Selling fee (10%)</td><td class="num">$5.00</td><td class="num">10% of $32.99 = $3.30</td><td class="num">$1.20</td></tr>
+<tr><td>Instant Pay fee</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="num">$3.00</td></tr>
+<tr><td>Total Mercari fees</td><td class="num">$5.00</td><td class="num">$3.30</td><td class="num">$4.20</td></tr>
+<tr><td>Payout before your costs</td><td class="num">$45.00</td><td class="num">$29.69</td><td class="num">$7.80</td></tr>
+<tr><td>Item cost + shipping cost</td><td class="num">$12.00 + $6.00</td><td class="num">$4.00 + $7.99</td><td class="num">$2.00 + $4.50</td></tr>
+<tr><td><strong>Net profit</strong></td><td class="num"><strong>$27.00</strong></td><td class="num"><strong>$17.70</strong></td><td class="num"><strong>$1.30</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Example 2 in detail: the buyer pays $25.00 + $7.99 = $32.99, and 10% of $32.99 = $3.299, rounded to $3.30. You receive $32.99, pay $11.99 in costs and $3.30 in fees, and keep $17.70.</p>
+<p>Example 3 shows why Instant Pay hurts small sales: the $3 fee is 25% of a $12.00 sale. Cashing out several sales together by direct deposit avoids it.</p>
+
+<h2 id="fee-table">What are Mercari's fees?</h2>
+<p>From Mercari's "Fees on Mercari" help page, checked December 15, 2026. The page shows it was updated October 23, 2026.</p>
+<div class="table-scroll wide">
+<table>
+<thead><tr><th>Fee</th><th>Amount</th><th>Who pays</th></tr></thead>
+<tbody>
+<tr><td>Listing</td><td>Free</td><td>Nobody</td></tr>
+<tr><td>Selling fee</td><td>10% of item price + buyer-paid shipping</td><td>Seller</td></tr>
+<tr><td>Payment processing</td><td>None on listings created or updated on or after January 6, 2025</td><td>Nobody</td></tr>
+<tr><td>Buyer Protection fee</td><td>3.6% of item price + buyer-paid shipping</td><td>Buyer, added at checkout</td></tr>
+<tr><td>Direct deposit</td><td>$0 ($2 for a failed deposit)</td><td>Seller</td></tr>
+<tr><td>Instant Pay</td><td>$3 per cash-out</td><td>Seller</td></tr>
+<tr><td>Cancellation fee</td><td>5% of item price, maximum $25, if a seller cancels frequently</td><td>Seller</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="fees-explained">How do Mercari's fees work?</h2>
+<p>Mercari changed its fee structure on January 6, 2025. Before that, buyers paid a service fee and a payment processing fee, and sellers kept the full item price on older listings until they were updated. Since then, sellers pay a 10% selling fee, buyers pay a 3.6% Buyer Protection fee, and there is no separate payment processing fee.</p>
+<p>The Buyer Protection fee is paid by the buyer on top of the price, so it does not reduce your payout. It can still affect what buyers are willing to pay.</p>
+<p>Mercari's Promote button is not a paid ad. To promote a listing you lower its price by at least 5%, and Mercari boosts it in search and tells people who liked it. That costs you margin, not a fee, so price the drop into your sale price.</p>
+<p>Shipping is often the biggest cost on Mercari. If you offer free shipping, the label comes out of your payout, so check the label price before you set a price.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How much does Mercari take from a sale?</h3>
+<p>Mercari takes a 10% selling fee from the seller, charged on the item price plus any shipping the buyer pays. On a $50 sale with free shipping, that is $5.00.</p>
+<h3>Does Mercari charge a payment processing fee?</h3>
+<p>No, not on listings created or updated on or after January 6, 2025. Mercari's fee page says no separate payment processing fee applies after that date.</p>
+<h3>Does Mercari charge the selling fee on shipping?</h3>
+<p>Yes, if the buyer pays for shipping. The 10% selling fee applies to the item price plus buyer-paid shipping. If you offer free shipping, the fee is 10% of the item price.</p>
+<h3>Is there a fee to cash out on Mercari?</h3>
+<p>Direct deposit to your bank is free, but a failed direct deposit costs $2. Instant Pay to an eligible debit card costs $3 per cash-out.</p>
+<h3>Does the buyer pay a fee on Mercari?</h3>
+<p>Yes. Buyers pay a Buyer Protection fee of 3.6% of the item price plus buyer-paid shipping at checkout. It is not deducted from the seller.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.mercari.com/us/help_center/article/169/" rel="noopener">Mercari Help: Fees on Mercari</a> (updated October 23, 2026; checked December 15, 2026)</li>
+<li><a href="https://www.mercari.com/us/help_center/article/347/" rel="noopener">Mercari Help: How does the "Promote" button work?</a> (checked December 15, 2026)</li>
+</ul>
+<p>Each fee line is rounded to the nearest cent. Your Mercari transaction details are the final word.</p>
+
+[[kit-cta]]
+
+<p>Related: <a href="/calculators/depop-fee-calculator/">Depop fee and profit calculator</a>, <a href="/calculators/ebay-fee-calculator/">eBay fee and profit calculator</a>, <a href="/calculators/">All calculators</a>.</p>

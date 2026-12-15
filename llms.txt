@@ -6,10 +6,13 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 
 ## Calculators
 
-- [Calculators](https://flipledger.org/calculators/): Free calculators for small online sellers: eBay fees and profit, Etsy fees and profit, and USPS small-package shipping costs.
+- [Calculators](https://flipledger.org/calculators/): Free calculators for small online sellers: fee and profit calculators for eBay, Etsy, Whatnot, TikTok Shop, Depop and Mercari, USPS shipping costs, and liquidation pallet profit.
+- [Depop Fee and Profit Calculator](https://flipledger.org/calculators/depop-fee-calculator/): Work out Depop payment processing and boosting fees, your payout and net profit on a US sale. US sellers pay no Depop selling fee. Worked examples and sources.
 - [eBay Fee and Profit Calculator](https://flipledger.org/calculators/ebay-fee-calculator/): Work out eBay final value fees, promoted listing fees and net profit by category, with or without an eBay Store. Shows every fee line, with sources.
 - [Etsy Fee and Profit Calculator](https://flipledger.org/calculators/etsy-fee-calculator/): Calculate Etsy listing, transaction, payment processing and Offsite Ads fees and your net profit on a sale. For US sellers, with worked examples and sources.
+- [Mercari Fee and Profit Calculator](https://flipledger.org/calculators/mercari-fee-calculator/): Work out Mercari's 10% selling fee, Instant Pay fee, your payout and net profit on a sale. For US sellers, with worked examples and sources.
 - [Liquidation Pallet and Storage Unit Profit Calculator](https://flipledger.org/calculators/pallet-profit-calculator/): Work out the profit, ROI, break-even resale value and break-even sell-through on a liquidation pallet or storage unit, including buyer's premium, tax, freight and platform fees.
+- [TikTok Shop Fee and Profit Calculator](https://flipledger.org/calculators/tiktok-shop-fee-calculator/): Work out the TikTok Shop referral fee by category, affiliate commission, payout and net profit on a US sale, including the high-value tiered fee through December 31, 2026.
 - [USPS Small-Package Shipping Cost Estimator](https://flipledger.org/calculators/usps-shipping-calculator/): Estimate USPS Ground Advantage, Priority Mail and cubic prices for a small package by weight, dimensions and zone, using published USPS rates with sources.
 - [Whatnot Fee and Profit Calculator](https://flipledger.org/calculators/whatnot-fee-calculator/): Work out Whatnot commission by category and sales tier, the payment processing fee, your payout and net profit on a sale. For US sellers, with worked examples and sources.
 

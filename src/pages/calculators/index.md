@@ -1,8 +1,8 @@
 ---
 title: Calculators
 seo_title: "Free Seller Calculators: eBay, Etsy Fees and USPS Shipping | Flip Ledger"
-description: "Free calculators for small online sellers: eBay fees and profit, Etsy fees and profit, and USPS small-package shipping costs."
-updated: 2026-12-14
+description: "Free calculators for small online sellers: fee and profit calculators for eBay, Etsy, Whatnot, TikTok Shop, Depop and Mercari, USPS shipping costs, and liquidation pallet profit."
+updated: 2026-12-15
 crumb: Calculators
 ---
 # Calculators
@@ -25,6 +25,22 @@ crumb: Calculators
   <div class="card">
     <h3><a class="card-link" href="/calculators/pallet-profit-calculator/">Liquidation pallet and storage unit profit calculator</a></h3>
     <p>All-in cost, profit, ROI, break-even resale value and sell-through, and a worth-it verdict.</p>
+  </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/whatnot-fee-calculator/">Whatnot fee and profit calculator</a></h3>
+    <p>Commission by category and four-week sales tier, plus payment processing, for US sellers.</p>
+  </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/tiktok-shop-fee-calculator/">TikTok Shop fee and profit calculator</a></h3>
+    <p>Referral fee by category, affiliate commission and the high-value tiered fee, for US sellers.</p>
+  </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/depop-fee-calculator/">Depop fee and profit calculator</a></h3>
+    <p>Payment processing and boosting fees for US sellers, who pay no Depop selling fee.</p>
+  </div>
+  <div class="card">
+    <h3><a class="card-link" href="/calculators/mercari-fee-calculator/">Mercari fee and profit calculator</a></h3>
+    <p>The 10% selling fee and optional Instant Pay fee, for US sellers.</p>
   </div>
 </div>
 
