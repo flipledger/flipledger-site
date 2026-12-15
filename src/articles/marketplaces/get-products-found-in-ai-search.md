@@ -3,7 +3,7 @@ title: "How to Get Your Products Found in AI Search: A Guide for eBay, Amazon, E
 seo_title: "How to Get Products Found in AI Search: eBay, Amazon, Etsy, Shopify | Flip Ledger"
 description: "How eBay, Amazon, Etsy, Shopify and own-store sellers can get products found in ChatGPT, Google AI Overviews and AI Mode, Perplexity and Alexa for Shopping, with a channel comparison table."
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 faq_schema: true
 ---
 <div class="answer">
@@ -31,6 +31,7 @@ Four groups come up most often for online sellers:
 <tr><td>eBay</td><td>Allowed on listing pages</td><td>Blocked</td><td>No seller feed to ChatGPT found; eBay announced an OpenAI collaboration in 2025</td><td>Listing content: title, item specifics, description, photos, price</td></tr>
 <tr><td>Amazon</td><td>Blocked site-wide</td><td>Blocked</td><td>No Amazon feed to ChatGPT; Amazon runs its own assistant, Alexa for Shopping</td><td>Listing content on Amazon; off-Amazon presence such as a brand site</td></tr>
 <tr><td>Etsy</td><td>Not listed by name; default rules don't block listing pages</td><td>Not listed by name</td><td>Etsy catalog integrated with ChatGPT, per OpenAI; Etsy says it partnered with OpenAI, Google and Microsoft</td><td>Listing content; Etsy controls the integration</td></tr>
+<tr><td>Facebook Marketplace</td><td>Blocked site-wide</td><td>Blocked</td><td>No Marketplace feed to ChatGPT found</td><td>Listing content on Marketplace; Meta AI drafts listings and auto replies</td></tr>
 <tr><td>Shopify store</td><td>Default store robots.txt allows public product pages</td><td>Default store robots.txt allows public product pages</td><td>Shopify Catalog shares eligible products with ChatGPT and Copilot; Google &amp; YouTube channel for Google AI Mode and Gemini</td><td>Product data, policies, agentic channel settings, site content</td></tr>
 <tr><td>Own store (other platforms)</td><td>Depends on your site's robots.txt</td><td>Depends on your site's robots.txt</td><td>Can apply to OpenAI's merchant feed program; Google Merchant Center for Google</td><td>Everything on your site, including crawler access, structured data and feeds</td></tr>
 </tbody>
@@ -75,6 +76,10 @@ Etsy's Help Center says: "Etsy has partnered with OpenAI, Google, and Microsoft 
 Etsy's robots.txt does not list OAI-SearchBot, ChatGPT-User, PerplexityBot or ClaudeBot by name as of December 14, 2026. Its default rules block account, cart and some listing sub-pages, but not listing pages in general.
 
 What Etsy sellers can do: write titles and descriptions that say what the item is, who it's for and what makes it different, fill in attributes, and use clear photos. Etsy controls which listings appear through its integrations, and we found no Etsy setting that lets a seller choose. For Etsy's own AI seller tools and a step-by-step look at the title suggestions, see [Etsy's AI listing tools](/marketplaces/etsy-ai-listing-tools-guide/). To see what an Etsy sale leaves you after fees, use the [Etsy fee and profit calculator](/calculators/etsy-fee-calculator/).
+
+## Can Facebook Marketplace sellers get listings found in AI search?
+
+Probably not in ChatGPT search. facebook.com/robots.txt, checked December 15, 2026, blocks OAI-SearchBot, ChatGPT-User, PerplexityBot and Claude-SearchBot from the whole site, and its default rule blocks other unnamed crawlers too. We found no Meta or OpenAI announcement of a Marketplace product feed for ChatGPT. Facebook's own AI features for sellers, such as Meta AI draft listings and auto replies, help with listing and messaging rather than discovery in outside AI assistants. For details, see [Facebook Marketplace AI listing tools](/marketplaces/facebook-marketplace-ai-listing-tools-guide/).
 
 ## How can Shopify sellers get products found in AI search?
 
@@ -141,6 +146,7 @@ OpenAI says product results are not ads, and ads in ChatGPT are separate. We fou
 
 - [ebay.com/robots.txt](https://www.ebay.com/robots.txt), [amazon.com/robots.txt](https://www.amazon.com/robots.txt), [etsy.com/robots.txt](https://www.etsy.com/robots.txt), checked December 14, 2026
 - [OpenAI: Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)
+- [facebook.com/robots.txt](https://www.facebook.com/robots.txt), checked December 15, 2026
 - [OpenAI Help Center: Shopping with ChatGPT Search](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search)
 - [OpenAI: Power product discovery in ChatGPT](https://chatgpt.com/merchants/)
 - [Google Search Central: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)

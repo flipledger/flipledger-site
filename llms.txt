@@ -21,6 +21,7 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 
 ## Guides
 
+- [Are eBay's AI-Generated Listing Descriptions Good? Problems, Fixes and a Template](https://flipledger.org/marketplaces/are-ebay-ai-descriptions-good/): Are eBay's AI-generated listing descriptions good enough to publish as-is? What eBay's AI description and Magical Listing tools produce, the problems sellers and buyers report, when to use them, and a checklist plus a free description template.
 - [Best AI Listing Tools for eBay Sellers: eBay Magical Listing vs 3Dsellers, Vendoo, List Perfectly, Nifty and Crosslist](https://flipledger.org/marketplaces/best-ai-listing-tools-for-ebay/): Compare eBay's free Magical Listing with 3Dsellers, Vendoo, List Perfectly, Nifty and Crosslist on price, AI listing features, crosslisting support and who each fits.
 - [Do Amazon Listings Show Up in ChatGPT?](https://flipledger.org/marketplaces/do-amazon-listings-show-up-in-chatgpt/): Mostly not directly. Amazon's robots.txt blocks ChatGPT's search crawler. See which AI crawlers Amazon blocks, how Amazon products still appear indirectly, and what sellers can do.
 - [Do eBay Listings Show Up in ChatGPT?](https://flipledger.org/marketplaces/do-ebay-listings-show-up-in-chatgpt/): Yes, eBay listings can appear in ChatGPT. See which AI crawlers eBay's robots.txt allows on listing pages, how ChatGPT picks products, and what sellers can control.

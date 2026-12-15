@@ -95,7 +95,7 @@ eBay's own listing advice lines up with this checklist: write a clear title, add
 
 ## Can I use Magical Listing and still write my own details?
 
-Yes. Every AI-filled field can be edited before publishing, and eBay says you can review and edit the pre-filled information. You can also skip the AI description button and write your own description. If you would rather avoid the AI flow entirely, see [How to turn off eBay's AI listing tool](/marketplaces/how-to-turn-off-ebay-ai-listing-tool/). To compare eBay's built-in AI with paid tools, see [Best AI listing tools for eBay sellers](/marketplaces/best-ai-listing-tools-for-ebay/).
+Yes. Every AI-filled field can be edited before publishing, and eBay says you can review and edit the pre-filled information. You can also skip the AI description button and write your own description. If you would rather avoid the AI flow entirely, see [How to turn off eBay's AI listing tool](/marketplaces/how-to-turn-off-ebay-ai-listing-tool/). To compare eBay's built-in AI with paid tools, see [Best AI listing tools for eBay sellers](/marketplaces/best-ai-listing-tools-for-ebay/). For whether AI descriptions are good enough to publish and a checklist for editing them, see [Are eBay's AI-generated listing descriptions good?](/marketplaces/are-ebay-ai-descriptions-good/).
 
 ## Frequently asked questions
 

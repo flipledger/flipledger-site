@@ -82,7 +82,7 @@ If you already generated a description and don't want it, delete or rewrite the 
 
 ## What should I do if the AI fills in my listing anyway?
 
-Treat the AI output as a draft and check it field by field. eBay UK told sellers that "AI doesn't always get it right" and that "sellers are responsible for checking the accuracy of their listings" ([eBay UK Seller Centre](https://www.ebay.co.uk/sellercentre/news/2023-september/ai-enabled-description)).
+Treat the AI output as a draft and check it field by field. eBay UK told sellers that "AI doesn't always get it right" and that "sellers are responsible for checking the accuracy of their listings" ([eBay UK Seller Centre](https://www.ebay.co.uk/sellercentre/news/2023-september/ai-enabled-description)). We cover the common problems and a free description template in [Are eBay's AI-generated listing descriptions good?](/marketplaces/are-ebay-ai-descriptions-good/).
 
 Checklist before you publish an AI draft:
 

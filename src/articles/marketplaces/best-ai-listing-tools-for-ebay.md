@@ -135,7 +135,7 @@ Crosslist sells AI as an add-on: "Upgrade with AI" costs $4.99/month on top of p
 - **You crosslist and only sometimes need AI:** Crosslist's $4.99 AI add-on keeps the base cost lower when you don't use AI.
 - **You manage a large eBay catalog:** 3Dsellers focuses on eBay management and bulk AI actions.
 
-Whatever tool writes the draft, you are responsible for the listing. Check titles, item specifics, condition and descriptions before publishing. For how listing quality affects discovery beyond eBay, see [How to get your products found in AI search](/marketplaces/get-products-found-in-ai-search/).
+Whatever tool writes the draft, you are responsible for the listing. Check titles, item specifics, condition and descriptions before publishing. For how listing quality affects discovery beyond eBay, see [How to get your products found in AI search](/marketplaces/get-products-found-in-ai-search/). For eBay's own AI descriptions specifically, see [Are eBay's AI-generated listing descriptions good?](/marketplaces/are-ebay-ai-descriptions-good/).
 
 ## Frequently asked questions
 
