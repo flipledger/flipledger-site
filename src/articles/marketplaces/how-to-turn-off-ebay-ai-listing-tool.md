@@ -99,7 +99,7 @@ If you want to see what a sale leaves you after fees once the listing sells, use
 
 ## Does turning off eBay's AI listing tool affect whether buyers find my listing?
 
-No evidence we found suggests it does. What matters for search is the finished listing: an accurate title, complete item specifics, a clear description and good photos. eBay's Best Match guidance lists listing quality, completeness, price and seller track record among the factors it considers ([eBay Help, Optimizing your listings for Best Match](https://www.ebay.com/help/selling/listings/listing-tips/optimizing-listings-best-match?id=4166)). For how eBay listings appear outside eBay, see [Do eBay listings show up in ChatGPT?](/marketplaces/do-ebay-listings-show-up-in-chatgpt/).
+No evidence we found suggests it does. What matters for search is the finished listing: an accurate title, complete item specifics, a clear description and good photos. eBay's Best Match guidance lists listing quality, completeness, price and seller track record among the factors it considers ([eBay Help, Optimizing your listings for Best Match](https://www.ebay.com/help/selling/listings/listing-tips/optimizing-listings-best-match?id=4166)). For how eBay listings appear outside eBay, see [Do eBay listings show up in ChatGPT?](/marketplaces/do-ebay-listings-show-up-in-chatgpt/). For a walkthrough of the AI flow itself, see our [eBay Magical Listing guide](/marketplaces/ebay-magical-listing-guide/), and for every selling channel, [How to get your products found in AI search](/marketplaces/get-products-found-in-ai-search/)..
 
 ## Frequently asked questions
 

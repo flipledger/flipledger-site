@@ -77,7 +77,7 @@ You can't submit an eBay listing to ChatGPT, but you can make the listing easy t
 6. **Keep price and shipping competitive.** eBay lists price among its Best Match factors, and OpenAI says price is one factor ChatGPT may weigh.
 7. **Keep listings current.** End or update sold-out and outdated listings so the details a crawler sees match what a buyer gets.
 
-If you use eBay's AI to draft a listing, check what it wrote before publishing. Our guide on [how to turn off eBay's AI listing tool](/marketplaces/how-to-turn-off-ebay-ai-listing-tool/) covers what can and can't be switched off and what to check in an AI draft.
+If you use eBay's AI to draft a listing, check what it wrote before publishing. Our guide on [how to turn off eBay's AI listing tool](/marketplaces/how-to-turn-off-ebay-ai-listing-tool/) covers what can and can't be switched off and what to check in an AI draft. For a step-by-step walkthrough, see our [eBay Magical Listing guide](/marketplaces/ebay-magical-listing-guide/). For how every selling channel compares, see [How to get your products found in AI search](/marketplaces/get-products-found-in-ai-search/).
 
 ## What can't eBay sellers control?
 
