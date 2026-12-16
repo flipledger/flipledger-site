@@ -43,5 +43,5 @@ Flip Ledger shows the fee math line by line, links the official fee pages, and d
 
 - [About Flip Ledger](https://flipledger.org/about/): Flip Ledger explains the numbers behind selling online. Learn what the site covers, how we research fees, and what we will and won't claim.
 - [Affiliate disclosure](https://flipledger.org/affiliate-disclosure/): How Flip Ledger makes money from affiliate links and its own spreadsheets, and how that affects (and doesn't affect) our recommendations.
-- [Privacy](https://flipledger.org/privacy/): What information Flip Ledger collects, which is currently very little: no accounts, no advertising trackers, and calculators that run in your browser.
+- [Privacy](https://flipledger.org/privacy/): What information Flip Ledger collects, which is currently very little: no accounts, no advertising, cookieless GoatCounter analytics, and calculators that run in your browser.
 - [Contact](https://flipledger.org/contact/): Contact Flip Ledger about corrections to fee figures, calculator problems, or questions about the site.

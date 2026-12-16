@@ -103,7 +103,7 @@ Beyond that, write the facts a shopper would ask an assistant for: material, siz
 <p>No setup is described. OpenAI says Etsy catalogs are already integrated. Etsy decides which listings appear, and checkout inside AI apps is limited to US shoppers.</p>
 
 <h3>Can I use outside AI tools for Etsy listings?</h3>
-<p>Yes, many sellers use general AI writing tools or Etsy keyword tools to draft text. You're responsible for accuracy either way, and Etsy's creativity standards and policies still apply to what you publish.</p>
+<p>Yes, many sellers use general AI writing tools or Etsy keyword tools to draft text. If you want keyword research outside Etsy itself, <a href="https://erank.com?fpr=seth-7b2db0" rel="sponsored nofollow">eRank</a> is an Etsy SEO and keyword research tool. You're responsible for accuracy either way, and Etsy's creativity standards and policies still apply to what you publish.</p>
 
 ## Sources
 
