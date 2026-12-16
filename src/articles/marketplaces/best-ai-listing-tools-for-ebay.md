@@ -109,7 +109,7 @@ Crosslist sells AI as an add-on: "Upgrade with AI" costs $4.99/month on top of p
 <div class="cons"><p class="pc-title">Cons</p><ul><li>AI not included in base plans</li><li>Lower plans limit new listings added per month</li></ul></div>
 </div>
 <p class="price-note">Price: <strong>$29.99/month plus $4.99/month for AI</strong>, checked December 14, 2026.</p>
-<p><a class="cta" href="https://crosslist.com/pricing">See Crosslist pricing</a></p>
+<p><a class="cta" href="https://crosslist.com/?via=seth-de04d5" rel="sponsored nofollow">See Crosslist pricing</a></p>
 </div>
 
 ### 3Dsellers
